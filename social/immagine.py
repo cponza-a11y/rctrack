@@ -1,0 +1,37 @@
+"""Immagini 1080x1350 per i post Facebook, salvate in statici/social/.
+python3 social/immagine.py pista "Nome pista" file
+python3 social/immagine.py gare AAAA-MM-GG AAAA-MM-GG "Titolo" file
+python3 social/immagine.py domanda "Testo della domanda" "Riga piccola" file"""
+import sys,json,html,datetime,pathlib,io
+from PIL import Image
+from playwright.sync_api import sync_playwright
+R=pathlib.Path(__file__).resolve().parent.parent;S=(R/'statici').as_uri()+'/';e=html.escape
+P=json.load(open(R/'dati/piste.json'));G=json.load(open(R/'dati/gare.json'))['gare']
+M='gen feb mar apr mag giu lug ago set ott nov dic'.split()
+CSS=f"""@font-face{{font-family:B;src:url({S}font/barlow-condensed-latin-700-normal.woff2)}}@font-face{{font-family:D;src:url({S}font/dm-sans-latin-700-normal.woff2)}}
+*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1350px;background:#17120f;color:#fff;font:700 38px/1.3 D;overflow:hidden;position:relative}}h1{{font:700 130px/.92 B;text-wrap:balance}}.o{{color:#ff6a2b}}
+.p{{position:absolute;left:0;right:0;bottom:0;height:118px;padding:0 70px;display:flex;align-items:center;justify-content:space-between;background:#ff6a2b;color:#17120f;font-size:44px}}.p b{{font:700 62px B}}"""
+piede='<div class=p><b>RCTRACK</b><span>rc-track.com</span></div>'
+t=sys.argv[1];a=sys.argv[2:]
+if t=='pista':
+ p=next(x for x in P if x['nome']==a[0]);f=p.get('foto')
+ top=f'<img src="{S}foto/{f}.jpg" style="width:1080px;height:640px;object-fit:cover;display:block">' if f else f'<img src="{S}foto/home.jpg" style="width:1080px;height:640px;object-fit:cover;object-position:80% 30%;display:block">'
+ logo=f'<img src="{S}loghi/{f}.png" style="max-width:220px;max-height:130px;background:#fff;border-radius:14px;padding:12px">' if f else ''
+ serv=' · '.join((p.get('servizi')or'').split('|')[:5])
+ b=top+f'<div style="padding:44px 70px"><div style="display:flex;justify-content:space-between;align-items:center;gap:30px"><div><p class=o>La pista della settimana</p><h1 style="font-size:112px;margin-top:10px">{e(p["nome"])}</h1></div>{logo}</div><p style="margin-top:28px">{e(p["dove"])}</p><p style="margin-top:14px;font-size:32px;color:#d8cdc3">{e(serv)}</p></div>'
+ out=a[1]
+elif t=='gare':
+ L=sorted((g for g in G if a[0]<=g['d']<=a[1]),key=lambda g:g['d'])[:7];r=''
+ for g in L:
+  n=g['n'] or 'Gara in calendario';gg=str(int(g['d'][8:]))
+  if n.endswith(')') and '(' in n and n.split('(')[-1][:1].isdigit(): gg=n.split('(')[-1].split(' ')[0];n=n[:n.rindex('(')].strip()
+  if (g['d'],g['p'])==('2027-01-24','Nitroplaza'): gg='23-24'
+  dove=g['p'] if g['r']=='Da definire' else g['p'].split(',')[0]+', '+g['r']
+  r+=f'<div style="display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center;border-top:2px solid #4a3c33;padding:17px 0"><div class=o style="font:700 {58 if "-" in gg else 80}px/.85 B;text-align:center">{gg}<div style="font:700 28px D;color:#fff;margin-top:8px">{M[int(g["d"][5:7])-1]}</div></div><div><p style="font-size:38px;line-height:1.15">{e(n)}</p><p style="font-size:29px;color:#d8cdc3;margin-top:5px">{e(dove)}</p></div></div>'
+ b=f'<div style="padding:60px 70px"><p class=o>Buggy 1:8 off-road</p><h1 style="margin:10px 0 34px">{e(a[2])}</h1>{r}</div>';out=a[3]
+else:
+ b=f'<img src="{S}foto/home-tel.jpg" style="position:absolute;top:-430px;width:1080px"><div style="position:absolute;inset:0;background:linear-gradient(#17120f00 34%,#17120f 56%)"></div><div style="position:absolute;left:70px;right:70px;bottom:175px"><h1 style="font-size:150px">{e(a[0])}</h1><p style="margin-top:26px;font-size:44px">{e(a[1])}</p></div>';out=a[2]
+tmp=R/'social/_tmp.html';tmp.write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{CSS}</style>{b}{piede}')
+with sync_playwright() as q:
+ w=q.chromium.launch();g=w.new_page(viewport={'width':1080,'height':1350});g.goto(tmp.as_uri());g.wait_for_timeout(400);d=g.screenshot();w.close()
+tmp.unlink();(R/'statici/social').mkdir(exist_ok=True);Image.open(io.BytesIO(d)).convert('RGB').save(R/f'statici/social/{out}.jpg',quality=90);print(out)
