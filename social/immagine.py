@@ -18,7 +18,7 @@ t=sys.argv[1];a=sys.argv[2:]
 if t=='pista':
  p=next(x for x in P if x['nome']==a[0]);f=p.get('foto')
  top=f'<img src="{S}foto/{f}.jpg" style="width:1080px;height:640px;object-fit:cover;display:block">' if f else f'<img src="{S}foto/home.jpg" style="width:1080px;height:640px;object-fit:cover;object-position:80% 30%;display:block">'
- logo=f'<img src="{S}loghi/{f}.png" style="max-width:220px;max-height:130px;background:#fff;border-radius:14px;padding:12px">' if f else ''
+ logo=f'<img src="{S}loghi/{f}.png" style="max-width:220px;max-height:130px;background:#fff;border-radius:14px;padding:12px">' if f and p.get('logo') is not False else ''
  serv=' · '.join((p.get('servizi')or'').split('|')[:5])
  b=top+f'<div style="padding:44px 70px"><div style="display:flex;justify-content:space-between;align-items:center;gap:30px"><div><p class=o>La pista della settimana</p><h1 style="font-size:112px;margin-top:10px">{e(p["nome"])}</h1></div>{logo}</div><p style="margin-top:28px">{e(p["dove"])}</p><p style="margin-top:14px;font-size:32px;color:#d8cdc3">{e(serv)}</p></div>'
  if not serv and len(a)>2:

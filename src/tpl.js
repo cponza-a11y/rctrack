@@ -15,7 +15,7 @@ const prep=(P,G)=>{
 const giorno=g=>(g.da?g.da+'-':'')+fm(g.d,{day:'numeric',month:'long'});
 const tel=t=>t.split('|').map(x=>{const m=x.match(/^(.*?)\s*(\d[\d ]{6,})$/);return m?`<span>${esc(m[1])} <a href="tel:+39${m[2].replace(/ /g,'')}">${esc(m[2])}</a></span>`:`<span>${esc(x)}</span>`}).join('');
 const foto=(p,c)=>p.foto?`<img class="ft" src="${c.r}foto/${p.foto}.jpg" alt="Pista RC off-road ${esc(p.nome)}, ${esc(p.citta)}" width="860" height="484" loading="lazy">`:`<div class="ft nf"><img src="${c.r}foto/logo.png" alt="" width="358" height="144"><span>Foto della pista in arrivo</span></div>`;
-const lg=(p,c)=>p.foto?`<img class="lg" src="${c.r}loghi/${p.foto}.png" alt="Logo ${esc(p.nome)}" loading="lazy">`:'';
+const lg=(p,c)=>p.foto&&p.logo!==false?`<img class="lg" src="${c.r}loghi/${p.foto}.png" alt="Logo ${esc(p.nome)}" loading="lazy">`:'';
 const url=(p,c)=>`${c.r}piste/${p.s}${c.x}`,reg=(x,c)=>`${c.r}${slug(x)}${c.x}`;
 const ext=(u,t,k='')=>u?`<a class="b ${k}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
 const card=(p,G,oggi,c)=>{const g=G.find(x=>x.p===p.gare&&x.d>=oggi);return`<article class="pc"><a class="fl" href="${url(p,c)}" data-p tabindex="-1" aria-hidden="true">${foto(p,c)}</a><div class="in"><div class="hd"><div><p class="rg">${esc(p.regione)}</p><h3><a href="${url(p,c)}" data-p>${esc(p.nome)}</a></h3></div>${lg(p,c)}</div><p>${esc(p.dove)}</p><p class="or">${esc(p.orari)}</p>${g?`<p class="nx"><b>${giorno(g)}</b> ${esc(g.n||'Gara in calendario')}</p>`:''}<div class="az"><a class="b" href="${url(p,c)}" data-p>Scheda pista</a>${ext(p.mappa||p.fb,p.mappa?'Mappa':'Facebook','s')}</div></div></article>`};
