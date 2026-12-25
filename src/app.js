@@ -7,7 +7,7 @@ let P=[],G=[],pall=false,all=false,base='';
 const V=i=>$(i)?.value.trim()||'';
 function piste(){if(!$('cards')||!$('preg'))return;const r=V('preg'),s=V('pser'),q=V('pq').toLowerCase();
  const L=P.filter(p=>(!r||p.regione===r)&&(!s||(p.servizi||'').split('|').includes(s))&&(!q||(p.nome+' '+p.dove+' '+p.regione).toLowerCase().includes(q)));
- $('pc').textContent=L.length===1?'1 pista':L.length+' piste';$('pmor').hidden=pall||L.length<=LIM;$('pmor').textContent='Mostra tutte le '+L.length+' piste';
+ $('pc').textContent=L.length===1?'1 pista':L.length+' piste';$('pmor').hidden=pall||L.length<=LIM;$('pmor').textContent='Mostra anche le altre '+(L.length-LIM)+' piste';$('altre').innerHTML=$('pmor').hidden?'':'Nell’elenco ci sono anche: '+L.slice(LIM).sort((a,b)=>a.nome.localeCompare(b.nome,'it')).map(p=>`<a href="${T.url(p,c)}" data-p>${T.esc(p.nome)}</a>`).join(', ')+'.';
  $('cards').innerHTML=(pall?L:L.slice(0,LIM)).map(p=>T.card(p,G,oggi,c)).join('')||'<p>Nessuna pista con questi filtri. Prova ad azzerarli.</p>'}
 function gare(){if(!$('l'))return;const B=G.filter(g=>$('pas').checked||g.d>=oggi);
  opts('reg',uniq(B.map(g=>g.r)).map(x=>[x,x]));const r=V('reg');opts('pis',uniq(B.filter(g=>!r||g.r===r).map(g=>g.p)).map(x=>[x,x]));opts('mes',uniq(B.map(g=>g.d.slice(0,7))).map(m=>[m,T.mese(m)]));

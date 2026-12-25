@@ -61,3 +61,4 @@ footer .w{display:grid;grid-template-columns:1fr 1.6fr;gap:26px 50px}footer h2{f
 .mp,.ge,.sch,footer .w,.tt .w{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:1fr 1fr}.fr label:last-child:nth-child(3){grid-column:1/-1}.fr.q{grid-template-columns:1fr 1fr}
 .rl li{grid-template-columns:66px 1fr auto;gap:12px;padding:10px}time b{font-size:28px}.n{font-size:17px}.rl .b{padding:0 11px;font-size:14px}.tt .lg{max-width:170px}nav .r{display:none}.piu{width:100%}.num{gap:26px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.altre{margin-top:18px;line-height:2}
