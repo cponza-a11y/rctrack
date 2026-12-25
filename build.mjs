@@ -2,7 +2,7 @@
 import fs from 'node:fs';import './src/tpl.js';
 // Contatore visite Cloudflare: senza cookie e invisibile sul sito. Si attiva scrivendo in dati/contatore.txt il codice del sito.
 const CODICE=(()=>{try{return fs.readFileSync('dati/contatore.txt','utf8').trim()}catch{return ''}})();
-const CONTATORE=/^[a-f0-9]{32}$/.test(CODICE)&&process.argv[3]!=='anteprima'?`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CODICE}"}'></script>`:'';
+const CONTATORE=/^[a-f0-9]{32}$/.test(CODICE)&&process.argv[3]!=='anteprima'?`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CODICE}"}'></script>`:'';
 const {esc,slug,prep,giorno,tel,foto,lg,url,reg,ext,card,gare,punti,inR,fm}=globalThis.T;const T=globalThis.T;
 const OUT=process.argv[2]||'dist',ANTE=process.argv[3]==='anteprima',SITO='https://rc-track.com/';
 const rd=f=>JSON.parse(fs.readFileSync('dati/'+f,'utf8')),raw=rd('gare.json');
