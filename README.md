@@ -8,4 +8,4 @@ Sito rc-track.com: piste RC off-road in Italia e calendario delle gare 1:8.
 
 A ogni modifica dei dati il sito si rigenera e va online da solo.
 
-Contatti: rctrack@myyahoo.com
+Contatti: rctrack.italia@gmail.com
