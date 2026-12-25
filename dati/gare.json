@@ -1,4 +1,4 @@
-{"aggiornato":"2026-12-24","gare":[
+{"aggiornato":"2026-12-25","gare":[
 {"d": "2027-01-03", "n": "Trofeo della Befana", "p": "Nitroff Park, Altofonte", "r": "Sicilia", "u": "https://www.facebook.com/nitroffparkaltofonte"},
 {"d": "2027-01-10", "n": "Secondo Trofeo del Salento", "p": "Samuel Ring Salento", "r": "Puglia", "u": "https://www.facebook.com/profile.php?id=61580376854471"},
 {"d": "2027-01-17", "n": "Trofeo Elymania, Gara 1", "p": "Elymania Cross Village, Roma", "r": "Lazio", "u": "https://www.facebook.com/profile.php?id=100063367710427"},
@@ -10,6 +10,7 @@
 {"d": "2027-02-28", "n": "Bolognina Sprint Race", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"},
 {"d": "2027-03-07", "n": "", "p": "Baruccana", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1198875716038508"},
 {"d": "2027-03-14", "n": "Campionato Nazionale AMSCI 1/8 Buggy Over 40 ed Eco, prova unica", "p": "Pista da definire", "r": "Da definire"},
+{"d": "2027-03-21", "n": "Trofeo Matrix (20-21 marzo)", "p": "La Loggia RC Track", "r": "Piemonte", "u": "https://www.facebook.com/LaloggiaRCtrack"},
 {"d": "2027-04-04", "n": "", "p": "Baruccana", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1198875716038508"},
 {"d": "2027-04-11", "n": "Trofeo Elymania, Gara 3", "p": "Elymania Cross Village, Roma", "r": "Lazio", "u": "https://www.facebook.com/profile.php?id=100063367710427"},
 {"d": "2027-04-11", "n": "Trofeo Modellismo Fioroni", "p": "Nitro Buggy", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1774841487978655"},
@@ -18,13 +19,14 @@
 {"d": "2027-04-25", "n": "Tovo Race Cup, Gara 1", "p": "RC Tovo Arena", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1790547026407511"},
 {"d": "2027-05-01", "n": "Notte da Leoni, Memorial Gianluca Nicolosi", "p": "ASD Ospyteam", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1773232924803442"},
 {"d": "2027-05-09", "n": "Campionato Nazionale AMSCI 1/8 Buggy Nitro, Gara 2", "p": "Pista da definire", "r": "Da definire"},
-{"d": "2027-05-09", "n": "4 Ore", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"},
+{"d": "2027-05-09", "n": "4 Ore (data da confermare)", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"},
 {"d": "2027-05-16", "n": "25° Kyosho Meeting (15-16 maggio)", "p": "Nitro Buggy", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1774841487978655"},
 {"d": "2027-06-06", "n": "Summer Challenge, Gara 2", "p": "RC Tovo Arena", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1790547026407511"},
 {"d": "2027-06-13", "n": "Campo GP, 1/8 Buggy", "p": "RC Off Road Campogalliano", "r": "Emilia-Romagna", "u": "https://www.facebook.com/profile.php?id=100069067340484"},
 {"d": "2027-06-20", "n": "Trofeo d'estate", "p": "Nitro Buggy", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1774841487978655"},
 {"d": "2027-06-27", "n": "Bolognina Sprint Race", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"},
 {"d": "2027-07-04", "n": "The Italian Race (2-4 luglio)", "p": "ASD Ospyteam", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1773232924803442"},
+{"d": "2027-07-25", "n": "Trofeo d'estate", "p": "La Loggia RC Track", "r": "Piemonte", "u": "https://www.facebook.com/LaloggiaRCtrack"},
 {"d": "2027-08-01", "n": "Valtellina Racing, Gara 3", "p": "RC Tovo Arena", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1790547026407511"},
 {"d": "2027-09-12", "n": "", "p": "Baruccana", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1198875716038508"},
 {"d": "2027-09-12", "n": "Emporio 2000", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"},
@@ -33,5 +35,6 @@
 {"d": "2027-10-10", "n": "11° Reds GP, 1/8 Buggy (8-10 ottobre)", "p": "ASD Ospyteam", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1773232924803442"},
 {"d": "2027-10-17", "n": "Bolognina Sprint Race", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"},
 {"d": "2027-10-31", "n": "Campionato Nazionale AMSCI 1/8 Buggy Nitro, Gara 3", "p": "Pista da definire", "r": "Da definire"},
+{"d": "2027-11-07", "n": "La Loggia Race (6-7 novembre)", "p": "La Loggia RC Track", "r": "Piemonte", "u": "https://www.facebook.com/LaloggiaRCtrack"},
 {"d": "2027-11-14", "n": "", "p": "Baruccana", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1198875716038508"}
 ]}
