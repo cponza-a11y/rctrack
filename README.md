@@ -6,7 +6,7 @@ Sito rc-track.com: piste RC off-road in Italia e calendario delle gare 1:8.
 - `statici/`: foto, loghi, caratteri e stile
 - `build.mjs` e `src/`: generano le pagine con `node build.mjs dist`
 
-Standard per ogni pista: foto `statici/foto/NOME.jpg` 860x474, logo `statici/loghi/NOME.png` 480x270 con il logo centrato e un margine attorno, stesso NOME nel campo `foto` di `piste.json`. Se il logo manca, `"logo": false`.
+Standard per ogni pista: foto `statici/foto/NOME.jpg` 860x474, logo `statici/loghi/NOME.png` 480x270 con il logo centrato e un margine attorno, stesso NOME nel campo `foto` di `piste.json`. Se il logo manca, `"logo": false`. Se manca la foto ma c'è il logo, `"logo": "NOME"`.
 
 A ogni modifica dei dati il sito si rigenera e va online da solo.
 

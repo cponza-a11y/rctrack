@@ -3,7 +3,7 @@ import fs from 'node:fs';import './src/tpl.js';
 // Contatore visite Cloudflare: senza cookie e invisibile sul sito. Si attiva scrivendo in dati/contatore.txt il codice del sito.
 const CODICE=(()=>{try{return fs.readFileSync('dati/contatore.txt','utf8').trim()}catch{return ''}})();
 const CONTATORE=/^[a-f0-9]{32}$/.test(CODICE)&&process.argv[3]!=='anteprima'?`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CODICE}"}'></script>`:'';
-const {esc,slug,prep,giorno,tel,foto,lg,url,reg,ext,card,gare,punti,inR,fm}=globalThis.T;const T=globalThis.T;
+const {esc,slug,prep,giorno,tel,foto,lg,nl,url,reg,ext,card,gare,punti,inR,fm}=globalThis.T;const T=globalThis.T;
 const OUT=process.argv[2]||'dist',ANTE=process.argv[3]==='anteprima',SITO='https://rc-track.com/';
 const rd=f=>JSON.parse(fs.readFileSync('dati/'+f,'utf8')),raw=rd('gare.json');
 const oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}),{P,G}=prep(rd('piste.json'),raw.gare),F=G.filter(g=>g.d>=oggi);
@@ -14,7 +14,7 @@ fs.copyFileSync('src/tpl.js',OUT+'/tpl.js');fs.copyFileSync('src/app.js',OUT+'/a
 const X=ANTE?'.html':'',map=[];
 const ind=p=>{const m=p.dove.match(/^(.*?),?\s*(\d{5})\s+(.*?)\s*\((\w\w)\)$/);return m?{'@type':'PostalAddress',streetAddress:m[1],postalCode:m[2],addressLocality:m[3],addressRegion:p.regione,addressCountry:'IT'}:{'@type':'PostalAddress',addressLocality:p.citta.replace(/\s*\(.*\)/,''),addressRegion:p.regione,addressCountry:'IT'}};
 const abs=p=>SITO+'piste/'+p.s;
-const luogo=p=>({'@type':'SportsActivityLocation','@id':abs(p)+'#pista',name:p.nome,url:abs(p),address:ind(p),...(p.foto?{image:SITO+'foto/'+p.foto+'.jpg',...(p.logo!==false?{logo:SITO+'loghi/'+p.foto+'.png'}:{})}:{}),...((p.chi.match(/\d{3} ?\d[\d ]{5,}/)||[])[0]?{telephone:'+39 '+p.chi.match(/\d{3} ?\d[\d ]{5,}/)[0].trim()}:{}),...(p.email?{email:p.email}:{}),...(p.mappa?{hasMap:p.mappa}:{}),sameAs:[p.fb,p.sito].filter(Boolean),...(p.servizi?{amenityFeature:p.servizi.split('|').map(s=>({'@type':'LocationFeatureSpecification',name:s,value:true}))}:{})});
+const luogo=p=>({'@type':'SportsActivityLocation','@id':abs(p)+'#pista',name:p.nome,url:abs(p),address:ind(p),...(p.foto?{image:SITO+'foto/'+p.foto+'.jpg'}:{}),...(nl(p)?{logo:SITO+'loghi/'+nl(p)+'.png'}:{}),...((p.chi.match(/\d{3} ?\d[\d ]{5,}/)||[])[0]?{telephone:'+39 '+p.chi.match(/\d{3} ?\d[\d ]{5,}/)[0].trim()}:{}),...(p.email?{email:p.email}:{}),...(p.mappa?{hasMap:p.mappa}:{}),sameAs:[p.fb,p.sito].filter(Boolean),...(p.servizi?{amenityFeature:p.servizi.split('|').map(s=>({'@type':'LocationFeatureSpecification',name:s,value:true}))}:{})});
 const evento=g=>{const p=P.find(x=>x.gare===g.p);return p?{'@type':'SportsEvent',name:`${g.n||'Gara buggy 1:8'} - ${p.nome}`,sport:'Automodellismo RC off-road 1:8',startDate:g.da?g.d.slice(0,8)+String(g.da).padStart(2,'0'):g.d,endDate:g.d,eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:p.nome,address:ind(p)},...(g.u?{url:abs(p)}:{}),organizer:{'@type':'Organization',name:p.nome,url:p.fb},image:SITO+'foto/'+(p.foto||'og')+'.jpg'}:null};
 const briciole=a=>({'@type':'BreadcrumbList',itemListElement:a.map(([n,u],i)=>({'@type':'ListItem',position:i+1,name:n,item:SITO+u}))});
 function pagina(f,{t,d,h1='',b,ld=[],img='og',sotto=false,indice=true}){
