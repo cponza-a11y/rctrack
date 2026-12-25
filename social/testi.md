@@ -2,21 +2,26 @@
 
 Ogni post va presentato a Cristian il giorno prima e pubblicato solo dopo il suo ok.
 
-## Martedì 29 dicembre 2026, 18:30 · statici/social/2026-12-29-nitroff-park.jpg
+## Calendario dei post
 
-🏁 Si parte! Domenica 3 gennaio c'è il Trofeo della Befana al Nitroff Park di Altofonte, in Sicilia: la prima gara 1:8 del nostro calendario 2027.
+- Giovedì: le gare della settimana. Primo martedì del mese: le gare del mese. Ogni 15 giorni, di martedì: una pista.
+- Settimana senza gare: due piste (martedì e giovedì) al posto della gara.
 
-La pagina della pista:
-https://www.facebook.com/nitroffparkaltofonte
+| Data | Post |
+|---|---|
+| mar 29 dicembre, 18:30 | Le gare di gennaio |
+| gio 31 dicembre, 12:30 | Trofeo della Befana, Nitroff Park |
+| gio 7 gennaio, 18:30 | Secondo Trofeo del Salento, Samuel Ring |
+| mar 12 gennaio, 18:30 | Pista: La Loggia RC Track |
+| gio 14 gennaio, 18:30 | Pista: Nitrocross |
+| gio 21 gennaio, 18:30 | 3° Trofeo GIMAR, Nitroplaza |
+| mar 26 gennaio, 18:30 | Pista: AOL Club Policoro |
+| gio 28 gennaio, 18:30 | Memorial Claudio Ferri e gara a Buggylandia |
+| mar 2 febbraio, 18:30 | Le gare di febbraio |
 
-Tutte le gare del 2027: https://rc-track.com/gare
-Prima di partire controlla data e orari con il gestore.
+Piste già presentate o assegnate: La Loggia RC Track, Nitrocross, AOL Club Policoro
 
-Chi ci sarà? 👇
-
-#rcoffroad #buggy18 #sicilia #rctrack
-
-## Giovedì 31 dicembre 2026, 12:30 · statici/social/2026-12-31-gare-gennaio.jpg
+## Martedì 29 dicembre 2026, 18:30 · statici/social/2026-12-29-gare-gennaio.jpg
 
 📅 Le gare di gennaio 2027, buggy 1:8 off-road
 
@@ -26,15 +31,28 @@ Chi ci sarà? 👇
 31 gennaio · 7° Memorial Claudio Ferri · La Rampa
 31 gennaio · Gara Off Road Buggy 1/8 · Buggylandia
 
-🔔 Ogni mese trovi qui il calendario delle gare del mese dopo. Segui la pagina per non perderlo!
+🔔 A inizio mese trovi qui le gare del mese, il giovedì quelle della settimana. Segui la pagina per non perderle!
 
 Tutte le date del 2027: https://rc-track.com/gare
 Prima di partire controlla data e orari con il gestore.
 
-Buon anno a tutti! 🏁
 #rcoffroad #buggy18 #garerc #rctrack
 
-## Martedì 5 gennaio 2027, 18:30 · statici/social/2027-01-05-samuel-ring.jpg
+## Giovedì 31 dicembre 2026, 12:30 · statici/social/2026-12-31-nitroff-park.jpg
+
+🏁 Si parte! Domenica 3 gennaio c'è il Trofeo della Befana al Nitroff Park di Altofonte, in Sicilia: la prima gara 1:8 del nostro calendario 2027.
+
+La pagina della pista:
+https://www.facebook.com/nitroffparkaltofonte
+
+Tutte le gare del 2027: https://rc-track.com/gare
+Prima di partire controlla data e orari con il gestore.
+
+Chi ci sarà? 👇 Buon anno a tutti!
+
+#rcoffroad #buggy18 #sicilia #rctrack
+
+## Giovedì 7 gennaio 2027, 18:30 · statici/social/2027-01-07-samuel-ring.jpg
 
 🏁 Domenica 10 gennaio si corre in Puglia: Secondo Trofeo del Salento, al Samuel Ring Salento.
 
@@ -47,3 +65,24 @@ Prima di partire controlla data e orari con il gestore.
 Chi ci sarà? 👇
 
 #rcoffroad #buggy18 #salento #rctrack
+
+## Martedì 12 gennaio 2027, 18:30 · statici/social/2027-01-12-la-loggia.jpg
+
+📍 La Loggia RC Track, Moncalieri (TO): guardate che pista!
+
+E il calendario 2027 è già pronto, buggy 1:8 off-road:
+
+🏁 20-21 marzo · Trofeo Matrix
+☀️ 25 luglio · Trofeo d'estate
+🏆 6-7 novembre · La Loggia Race
+
+La scheda della pista con orari e contatti:
+https://rc-track.com/piste/la-loggia-rc-track
+
+La pagina della pista:
+https://www.facebook.com/LaloggiaRCtrack
+
+Prima di partire controlla data e orari con il gestore.
+Chi ci ha già girato? 👇
+
+#rcoffroad #buggy18 #piemonte #rctrack
