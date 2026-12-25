@@ -1,5 +1,5 @@
 """Immagini 1080x1350 per i post Facebook, salvate in statici/social/.
-python3 social/immagine.py pista "Nome pista" file
+python3 social/immagine.py pista "Nome pista" file ["Nome gara|10 gennaio"]  (la gara compare se mancano i servizi)
 python3 social/immagine.py gare AAAA-MM-GG AAAA-MM-GG "Titolo" file
 python3 social/immagine.py risultati "Nome gara" "Pista, Regione · 10 gennaio" "Primo|Secondo|Terzo" file
 python3 social/immagine.py domanda "Testo della domanda" "Riga piccola" file"""
@@ -20,6 +20,8 @@ if t=='pista':
  logo=f'<img src="{S}loghi/{f}.png" style="max-width:220px;max-height:130px;background:#fff;border-radius:14px;padding:12px">' if f else ''
  serv=' · '.join((p.get('servizi')or'').split('|')[:5])
  b=top+f'<div style="padding:44px 70px"><div style="display:flex;justify-content:space-between;align-items:center;gap:30px"><div><p class=o>La pista della settimana</p><h1 style="font-size:112px;margin-top:10px">{e(p["nome"])}</h1></div>{logo}</div><p style="margin-top:28px">{e(p["dove"])}</p><p style="margin-top:14px;font-size:32px;color:#d8cdc3">{e(serv)}</p></div>'
+ if not serv and len(a)>2:
+  n,_,d=a[2].partition('|');b+=f'<div style="position:absolute;left:70px;right:70px;bottom:165px;border-top:2px solid #4a3c33;padding-top:30px"><p class=o>Prossima gara · {e(d)}</p><p style="font-size:62px;line-height:1.1;margin-top:10px">{e(n)}</p></div>'
  out=a[1]
 elif t=='gare':
  L=sorted((g for g in G if a[0]<=g['d']<=a[1]),key=lambda g:g['d'])[:7];r=''
