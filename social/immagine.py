@@ -1,6 +1,7 @@
 """Immagini 1080x1350 per i post Facebook, salvate in statici/social/.
 python3 social/immagine.py pista "Nome pista" file ["Nome gara|10 gennaio"]  (la gara compare se mancano i servizi)
 python3 social/immagine.py gare AAAA-MM-GG AAAA-MM-GG "Titolo" file
+python3 social/immagine.py locandina AAAA-MM-GG "Nome pista" file   (MASTER di tutte le gare: nome, data e luogo arrivano da dati/gare.json)
 python3 social/immagine.py risultati "Nome gara" "Pista, Regione · 10 gennaio" "Primo|Secondo|Terzo" file
 python3 social/immagine.py domanda "Testo della domanda" "Riga piccola" file"""
 import sys,json,html,datetime,pathlib,io
@@ -35,6 +36,23 @@ elif t=='gare':
 elif t=='risultati':
  r=''.join(f'<div style="display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:center;border-top:2px solid #4a3c33;padding:{34 if i else 44}px 0"><div class=o style="font:700 {170 if i==0 else 120}px/.8 B;text-align:center">{i+1}</div><p style="font-size:{66 if i==0 else 50}px;line-height:1.1">{e(x)}</p></div>' for i,x in enumerate(a[2].split('|')[:3]))
  b=f'<div style="padding:70px"><p class=o>Risultati · Buggy 1:8</p><h1 style="font-size:116px;margin:14px 0 22px">{e(a[0])}</h1><p style="color:#d8cdc3;margin-bottom:54px">{e(a[1])}</p>{r}</div>';out=a[3]
+elif t=='locandina':
+ g=next(g for g in G if g['d']==a[0] and a[1].lower() in g['p'].lower())
+ MM='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split();W='lunedì martedì mercoledì giovedì venerdì sabato domenica'.split()
+ dt=datetime.date.fromisoformat(g['d']);n=g['n'] or 'Gara buggy 1:8';gg=str(dt.day)
+ if n.endswith(')') and n.split('(')[-1][:1].isdigit(): gg=n.split('(')[-1].split(' ')[0];n=n[:n.rindex('(')].strip()
+ if (g['d'],g['p'])==('2027-01-24','Nitroplaza'): gg='23-24'
+ sett=W[dt.weekday()]
+ if '-' in gg: sett=W[dt.replace(day=int(gg.split('-')[0])).weekday()]+' - '+sett
+ pi=next((p for p in P if p.get('gare') and p['gare']==g['p']),None) or next((p for p in P if p['nome'].lower() in g['p'].lower() or g['p'].lower() in p['nome'].lower()),None)
+ posto=pi['nome'] if pi else g['p'];citta=''
+ if pi:
+  c=pi['dove'].split(',')[-1].strip();c=c.split(' ',1)[1] if c[:5].isdigit() else c;citta=c.split('(')[0].strip()
+ sotto=', '.join(x for x in (citta,g['r'] if g['r']!='Da definire' else '') if x)
+ b=f'''<img src="{S}foto/home-tel.jpg" style="position:absolute;top:-130px;left:0;width:1080px"><div style="position:absolute;inset:0;background:linear-gradient(#17120fe6 0,#17120f99 26%,#17120f00 42%,#17120f00 54%,#17120ff2 74%,#17120f 100%)"></div>
+ <div style="position:absolute;left:70px;right:70px;top:62px"><p style="display:inline-block;background:#ff6a2b;color:#17120f;padding:8px 22px;font-size:34px">Buggy 1:8 off-road</p><div id=q style="height:300px;margin-top:26px"><h1 id=h style="font-size:190px;line-height:.9">{e(n)}</h1></div></div>
+ <div style="position:absolute;left:70px;right:70px;bottom:154px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:end"><div><div class=o style="font:700 {200 if '-' not in gg else 160}px/.84 B">{gg}</div><div style="font:700 74px/1 B;margin-top:14px">{MM[dt.month-1]} {dt.year}</div><p style="font-size:32px;margin-top:12px">{sett}</p></div><div style="border-left:4px solid #ff6a2b;padding-left:36px"><p style="font-size:34px;color:#e6dcd2">Dove</p><p style="font:700 74px/1 B;margin-top:10px">{e(posto)}</p><p style="font-size:32px;margin-top:12px;white-space:nowrap">{e(sotto)}</p></div></div>
+ <script>document.fonts.ready.then(()=>{{let z=190;while((h.offsetHeight>300||h.scrollWidth>940)&&z>60)h.style.fontSize=(z-=4)+'px'}})</script>''';out=a[2]
 else:
  b=f'<img src="{S}foto/home-tel.jpg" style="position:absolute;top:-430px;width:1080px"><div style="position:absolute;inset:0;background:linear-gradient(#17120f00 34%,#17120f 56%)"></div><div style="position:absolute;left:70px;right:70px;bottom:175px"><h1 style="font-size:150px">{e(a[0])}</h1><p style="margin-top:26px;font-size:44px">{e(a[1])}</p></div>';out=a[2]
 tmp=R/'social/_tmp.html';tmp.write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{CSS}</style>{b}{piede}')
