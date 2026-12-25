@@ -1,5 +1,8 @@
 // Genera il sito statico: node build.mjs [cartella] [anteprima]
 import fs from 'node:fs';import './src/tpl.js';
+// Contatore visite Cloudflare: senza cookie e invisibile sul sito. Si attiva scrivendo in dati/contatore.txt il codice del sito.
+const CODICE=(()=>{try{return fs.readFileSync('dati/contatore.txt','utf8').trim()}catch{return ''}})();
+const CONTATORE=/^[a-f0-9]{32}$/.test(CODICE)&&process.argv[3]!=='anteprima'?`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CODICE}"}'></script>`:'';
 const {esc,slug,prep,giorno,tel,foto,lg,url,reg,ext,card,gare,punti,inR,fm}=globalThis.T;const T=globalThis.T;
 const OUT=process.argv[2]||'dist',ANTE=process.argv[3]==='anteprima',SITO='https://rc-track.com/';
 const rd=f=>JSON.parse(fs.readFileSync('dati/'+f,'utf8')),raw=rd('gare.json');
@@ -27,7 +30,7 @@ function pagina(f,{t,d,h1='',b,ld=[],img='og',sotto=false,indice=true}){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld.filter(Boolean)}).replace(/</g,'\\u003c')}</script></head><body><div id="pag">
 ${b(c,nav,H)}
 <footer id="contatti" class="s"><div class="w"><div><h2>RCTRACK</h2><p>Le piste RC off-road italiane, regione per regione.</p><p><a href="mailto:rctrack@myyahoo.com">rctrack@myyahoo.com</a><a href="https://www.facebook.com/1519939397870753" target="_blank" rel="noopener">Facebook</a></p><p>© RCTRACK ${oggi.slice(0,4)}</p></div><div><h3>Piste per regione</h3><p>${REG.map(x=>`<a href="${reg(x,c)}" data-p>${x}</a>`).join('')}</p></div></div></footer>
-</div><script src="${c.r}tpl.js"></script><script src="${c.r}app.js"></script></body></html>
+</div><script src="${c.r}tpl.js"></script><script src="${c.r}app.js"></script>${CONTATORE}</body></html>
 `)}
 const filtriGare=`<form class="fr q"><label>Regione<select id="reg"><option value="">Tutte</option></select></label><label>Pista<select id="pis"><option value="">Tutte</option></select></label><label>Mese<select id="mes"><option value="">Tutti</option></select></label><label>Cerca<input id="q" type="search" placeholder="Nome gara"></label></form><div class="bar"><output id="c" aria-live="polite">${F.length} gare</output><label class="ck"><input type="checkbox" id="pas">Mostra le gare 2027 già corse</label><button type="button" class="b o" id="z">Azzera filtri</button></div>`;
 const agg='Aggiornato al '+fm(raw.aggiornato,{day:'numeric',month:'long',year:'numeric'})+'.',avv='Date e orari possono cambiare: contatta sempre il gestore.';
