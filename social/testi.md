@@ -22,7 +22,6 @@ Chi ci sarà? 👇
 
 3 gennaio · Trofeo della Befana · Nitroff Park
 10 gennaio · Secondo Trofeo del Salento · Samuel Ring Salento
-17 gennaio · Trofeo Elymania, Gara 1 · Elymania Cross Village
 23-24 gennaio · 3° Trofeo GIMAR · Nitroplaza
 31 gennaio · 7° Memorial Claudio Ferri · La Rampa
 31 gennaio · Gara Off Road Buggy 1/8 · Buggylandia
