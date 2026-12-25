@@ -404,5 +404,17 @@
   "email": "massimo.md@gmail.com",
   "sito": "https://www.laloggiarctrack.it",
   "gare": "La Loggia RC Track"
+ },
+ {
+  "nome": "MartenzClub",
+  "regione": "Lazio",
+  "dove": "Via dei Rimessini 10, 00066 Manziana (RM)",
+  "chi": "Enzo 335 367190",
+  "orari": "Da confermare con il gestore",
+  "mappa": "https://www.google.com/maps/search/?api=1&query=Via+dei+Rimessini+10+00066+Manziana",
+  "fb": "https://www.facebook.com/Martenzclub",
+  "email": "martenzclub@gmail.com",
+  "sito": "https://martenzclub2010.wordpress.com",
+  "gare": "MartenzClub"
  }
 ]
