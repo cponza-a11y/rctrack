@@ -378,10 +378,12 @@
  {
   "nome": "Nitroplaza",
   "regione": "Campania",
-  "dove": "Via vicinale Arcamona, Napoli (da verificare)",
+  "dove": "Via vicinale Arcamona (da verificare), Marigliano (NA)",
   "chi": "Contatta la pista dalla pagina Facebook",
   "orari": "Da confermare con il gestore",
-  "mappa": "https://www.google.com/maps/search/?api=1&query=Via+vicinale+Arcamona+Napoli",
+  "servizi": "Box|Area ristoro|Parcheggio",
+  "affiliazione": "AMSCI",
+  "mappa": "https://www.google.com/maps/search/?api=1&query=Nitroplaza+Off+Road+Marigliano",
   "fb": "https://www.facebook.com/groups/968996143126948/",
   "gare": "Nitroplaza"
  },
@@ -400,7 +402,7 @@
   "regione": "Piemonte",
   "dove": "Strada Carignano, 10024 Moncalieri (TO)",
   "chi": "La Loggia RC Track 329 0942278",
-  "orari": "Da giovedì a domenica. Inverno 10.00 - 13.00 e 13.30 - 17.30. Estate 9.00 - 13.00 e 13.30 - 19.00",
+  "orari": "Tesserati: da giovedì a domenica 9.00 - 18.00. Non tesserati: weekend e festivi. Meglio chiamare prima",
   "servizi": "Box|Energia elettrica|Aria compressa|Area ristoro|Servizi igienici|Parcheggio",
   "mappa": "https://www.google.com/maps/search/?api=1&query=44.97487,7.67013",
   "fb": "https://www.facebook.com/LaloggiaRCtrack",
