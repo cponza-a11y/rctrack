@@ -9,6 +9,7 @@ Ogni post va presentato a Cristian il giorno prima e pubblicato solo dopo il suo
 
 | Data | Post |
 |---|---|
+| lun 28 dicembre, 18:30 | Trova la tua pista (campagna, da fissare in alto) |
 | mar 29 dicembre, 18:30 | Le gare di gennaio |
 | gio 31 dicembre, 12:30 | Trofeo della Befana, Nitroff Park |
 | gio 7 gennaio, 18:30 | Secondo Trofeo del Salento, Samuel Ring |
@@ -20,6 +21,23 @@ Ogni post va presentato a Cristian il giorno prima e pubblicato solo dopo il suo
 | mar 2 febbraio, 18:30 | Le gare di febbraio |
 
 Piste già presentate o assegnate: La Loggia RC Track, Nitrocross, AOL Club Policoro
+
+## Lunedì 28 dicembre 2026, 18:30 · statici/social/2026-12-28-trova-la-tua-pista.jpg
+
+🏁 Dove si gira vicino a te?
+
+Su RCTRACK trovi le piste RC off-road italiane e le gare buggy 1:8 del 2027, tutto in un posto solo e gratis:
+
+📍 31 piste in 15 regioni, con mappa e contatti
+📅 42 gare già in calendario
+
+Trova la tua pista: https://rc-track.com
+
+Segui la Pagina: il giovedì trovi qui la gara della settimana.
+
+Hai una pista o organizzi una gara 1:8? Scrivici a rctrack.italia@gmail.com, la inseriamo gratis.
+
+#rcoffroad #buggy18 #modellismo #rctrack
 
 ## Martedì 29 dicembre 2026, 18:30 · statici/social/2026-12-29-gare-gennaio.jpg
 
