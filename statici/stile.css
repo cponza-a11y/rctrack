@@ -77,3 +77,4 @@ footer .w{display:grid;grid-template-columns:1fr 1.6fr;gap:26px 50px}footer h2{f
 .zona label{position:relative;display:grid;place-items:center;height:170px;margin-top:4px;padding:10px;background:#fff;border:2px dashed #a8998c;border-radius:14px;text-align:center;font-size:16px;cursor:pointer}.zona label:hover,.zona label:focus-within{border-color:var(--ru)}
 .zona label img{max-width:100%;height:146px;object-fit:contain}.mod .zona input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}.zona .via{float:none;padding:0}.ze{color:var(--ru);font-weight:700}
 .trap{position:absolute;left:-9999px}.inv:disabled{opacity:.6}
+.zone.una{grid-template-columns:1fr}
