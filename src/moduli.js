@@ -39,7 +39,7 @@ if(f.dataset.m==='pista'){
  agg();$('altra').onclick=()=>agg().querySelector('input').focus();
  const cambia=()=>mostra(N,S.value==='+');S.onchange=cambia;cambia();
  f.onsubmit=e=>{e.preventDefault();const alt=S.value==='+',n=alt?v('pnome'):S.value;
-  const G=[...L.children].map(r=>{const q=k=>r.querySelector(`[name=${k}]`).value.trim();return{d:q('d'),a:q('a'),n:q('n'),u:q('u')}}).sort((x,y)=>x.d.localeCompare(y.d));
+  const G=[...L.children].map(r=>{const q=k=>r.querySelector(`[name=${k}]`).value.trim();return{d:q('d'),a:q('a'),n:q('n')}}).sort((x,y)=>x.d.localeCompare(y.d));
   // l'oggetto inizia con "Aggiornamento pista:" perché il programma Google accetta solo quello o "Nuova pista:"
-  manda(`Aggiornamento pista: ${n}, ${G.length>1?G.length+' gare':'1 gara'} da inserire`,['GARE 1:8 OFF-ROAD DA INSERIRE','',`Pista: ${n}`,...(alt?[`Città: ${v('pcitta')}`,`Regione: ${v('pregione')}`,'(pista non ancora su RCTRACK)']:[]),...G.flatMap((g,i)=>['',`${i+1}. ${g.a&&g.a!==g.d?`Dal ${it(g.d)} al ${it(g.a)}`:it(g.d)}`,`Nome: ${g.n}`,`Pagina Facebook: ${g.u||'-'}`]),'',`Contatto (da non pubblicare): ${v('chi')}`,...note()])}
+  manda(`Aggiornamento pista: ${n}, ${G.length>1?G.length+' gare':'1 gara'} da inserire`,['GARE 1:8 OFF-ROAD DA INSERIRE','',`Pista: ${n}`,...(alt?[`Città: ${v('pcitta')}`,`Regione: ${v('pregione')}`,'(pista non ancora su RCTRACK)']:[]),`Pagina Facebook: ${v('u')||'-'}`,...G.flatMap((g,i)=>['',`${i+1}. ${g.a&&g.a!==g.d?`Dal ${it(g.d)} al ${it(g.a)}`:it(g.d)}`,`Nome: ${g.n}`]),'',`Contatto (da non pubblicare): ${v('chi')}`,...note()])}
 }})();
