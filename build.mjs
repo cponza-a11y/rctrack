@@ -20,7 +20,7 @@ const briciole=a=>({'@type':'BreadcrumbList',itemListElement:a.map(([n,u],i)=>({
 function pagina(f,{t,d,h1='',b,ld=[],img='og',sotto=false,indice=true,js='',conta=true}){
  const c={r:ANTE?'':sotto?'../':'',x:X},can=SITO+(f==='index'?'':f);if(indice)map.push(can);
  const home=ANTE?'index.html':c.r||'./',H=x=>f==='index'?'#'+x:home+'#'+x;
- const nav=`<nav aria-label="Menu"><div class="w"><a class="g" href="${f==='index'?'#inizio':home}" data-p>RCTRACK</a><a href="${H('piste')}" data-p>Piste</a><a href="${c.r}gare${X}" data-p>Gare</a><a class="r" href="${H('gestori')}" data-p>Gestori</a><a href="#contatti">Contatti</a></div></nav>`;
+ const nav=`<nav aria-label="Menu"><div class="w"><a class="g" href="${f==='index'?'#inizio':home}" data-p>RCTRACK</a>${f==='index'?'':`<a href="${home}" data-p>Home</a>`}<a href="${H('piste')}" data-p>Piste</a><a href="${c.r}gare${X}" data-p>Gare</a><a class="r" href="${H('gestori')}" data-p>Gestori</a><a href="#contatti">Contatti</a></div></nav>`;
  fs.writeFileSync(`${OUT}/${f}.html`,`<!DOCTYPE html>
 <html lang="it" data-root="${c.r}" data-ext="${X}"${ANTE?' data-ante="1"':''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(ANTE&&f==='index'?'RCTRACK piste RC off-road':t)}</title>${ANTE?'\n<meta name="claude:search" content="Sito RCTRACK con le piste RC off-road in Italia e il calendario delle gare buggy 1:8. Si sceglie la regione sulla mappa, si aprono le schede delle piste e si filtrano le gare per regione, pista e mese. Grafica nera e arancione, adatta a telefono e PC.">':''}
