@@ -88,3 +88,9 @@ footer .w{display:grid;grid-template-columns:1fr 1.6fr;gap:26px 50px}footer h2{f
 .chip{display:flex;flex-wrap:wrap;gap:8px}.chip li{background:#fff;border:1px solid #d9cdc0;border-radius:10px;padding:7px 12px}
 @media(max-width:760px){.a2{grid-template-columns:minmax(0,1fr)}.ak{grid-template-columns:1fr 1fr}}
 @media(max-width:400px){nav .w{gap:11px}nav a:not(.g){font-size:15px}nav .g{font-size:27px}}
+
+/* Logo: RC arancione, TRACK bianco, linea arancione sotto (come sulla Pagina Facebook) */
+.mk{display:inline-block;color:#fff;font-weight:inherit;line-height:1;background:linear-gradient(var(--or),var(--or)) 50% 100%/73% .085em no-repeat;padding-bottom:.17em}.mk i{font-style:normal;color:var(--or)}
+nav .g{display:flex;align-items:center}.hero h1 .mk{line-height:.86;padding-bottom:.2em}
+.mkf{display:inline-grid;justify-items:center;gap:6px;margin-bottom:12px}.mkf img{width:92px}
+footer .ct{margin-top:22px}footer .bt{margin-bottom:14px}footer .bt .b{display:inline-flex;margin:0;padding:0 18px;color:var(--k)}
