@@ -62,3 +62,14 @@ footer .w{display:grid;grid-template-columns:1fr 1.6fr;gap:26px 50px}footer h2{f
 .rl li{grid-template-columns:66px 1fr auto;gap:12px;padding:10px}time b{font-size:28px}.n{font-size:17px}.rl .b{padding:0 11px;font-size:14px}.tt .lg{width:170px;height:96px}nav .r{display:none}.piu{width:100%}.num{gap:26px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .altre{margin-top:18px;line-height:2}
+
+/* Moduli per i gestori */
+.mod{max-width:820px}.mod fieldset{border:0;margin:0 0 36px;padding:0}.mod legend{font:700 32px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;padding:0;margin-bottom:14px}
+.cm{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 14px}.cm>*{grid-column:span 6}.cm .m3{grid-column:span 3}.cm .m2{grid-column:span 2}
+.mod input:not([type=checkbox],[type=radio]),.mod textarea{display:block;width:100%;min-height:50px;margin-top:4px;padding:0 12px;font:16px "DM Sans",sans-serif;color:var(--k);background:#fff;border:1px solid #a8998c;border-radius:10px;-webkit-appearance:none;appearance:none}
+.mod textarea{padding-block:12px;min-height:96px;resize:vertical}.mod small,.mod .aiu{font-weight:400;font-size:15px;color:var(--soft)}.mod .aiu{margin:-6px 0 14px}
+.spu{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 14px;margin-top:4px}.mod .ck input{accent-color:var(--ru);flex:none}
+.mod #righe fieldset{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px}.mod #righe legend{float:left;font-size:26px;margin:0}.mod #righe .cm{clear:both;padding-top:12px}.via{float:right;min-height:44px;border:0;background:none;color:var(--ru);font:700 15px "DM Sans",sans-serif;text-decoration:underline;cursor:pointer}.via[hidden]{display:none}
+.mod [hidden]{display:none}.inv{min-width:min(100%,280px)}
+#fatto{scroll-margin-top:60px;outline:0}#fatto ol{margin:14px 0 20px;padding-left:22px;font-size:18px}#fatto li{margin-bottom:6px}#m-txt{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "DM Sans",sans-serif;background:var(--k2);border-radius:12px;padding:16px;margin:20px 0 0}
+@media(max-width:600px){.cm .m3{grid-column:span 6}.cm .m2.c3{grid-column:span 3}.cm .m2.c6{grid-column:span 6}}
