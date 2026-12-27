@@ -1,12 +1,14 @@
 // Cifra un report settimanale per l'area riservata, con la sola chiave pubblica: node servizi/cifra-report.mjs /percorso/report.json
 // Il report in chiaro NON va mai messo nel repository, che è pubblico. Scrive statici/riservata/AAAA-MM-GG.json (la data è "al") e aggiorna l'indice.
+// Contatti delle piste in attesa (non ancora sul sito): node servizi/cifra-report.mjs /percorso/contatti-attesa.json contatti. Scrive statici/riservata/contatti.json.
 import fs from 'node:fs';const C=crypto.subtle,te=new TextEncoder,b=x=>Buffer.from(x).toString('base64'),R='statici/riservata/';
 const w=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),k=JSON.parse(fs.readFileSync(R+'chiave.json','utf8'));
-for(const c of['dal','al','totPiste','totGare','piste','gare','decidere','scritto','prossime','senza'])if(w[c]===undefined)throw Error('manca il campo '+c);
-if(!/^\d{4}-\d\d-\d\d$/.test(w.al))throw Error('data "al" non valida');
+const CON=process.argv[3]==='contatti';
+if(CON){if(!Array.isArray(w.attesa)||w.attesa.some(x=>!x.nome))throw Error('contatti non validi')}else{for(const c of['dal','al','totPiste','totGare','piste','gare','decidere','scritto','prossime','senza'])if(w[c]===undefined)throw Error('manca il campo '+c);
+if(!/^\d{4}-\d\d-\d\d$/.test(w.al))throw Error('data "al" non valida')}
 const E=await C.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),P=await C.importKey('spki',Buffer.from(k.pub,'base64'),{name:'ECDH',namedCurve:'P-256'},false,[]);
 const sale=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),s=await C.deriveBits({name:'ECDH',public:P},E.privateKey,256);
 const K=await C.deriveKey({name:'HKDF',hash:'SHA-256',salt:sale,info:te.encode('rctrack-report')},await C.importKey('raw',s,'HKDF',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt']);
-fs.writeFileSync(R+w.al+'.json',JSON.stringify({eph:b(await C.exportKey('spki',E.publicKey)),sale:b(sale),iv:b(iv),dati:b(await C.encrypt({name:'AES-GCM',iv},K,te.encode(JSON.stringify(w))))}));
-const I=fs.existsSync(R+'indice.json')?JSON.parse(fs.readFileSync(R+'indice.json','utf8')):[];fs.writeFileSync(R+'indice.json',JSON.stringify([...new Set([...I,w.al])].sort()));
-console.log('Cifrato',w.al);
+fs.writeFileSync(R+(CON?'contatti':w.al)+'.json',JSON.stringify({eph:b(await C.exportKey('spki',E.publicKey)),sale:b(sale),iv:b(iv),dati:b(await C.encrypt({name:'AES-GCM',iv},K,te.encode(JSON.stringify(w))))}));
+if(!CON){const I=fs.existsSync(R+'indice.json')?JSON.parse(fs.readFileSync(R+'indice.json','utf8')):[];fs.writeFileSync(R+'indice.json',JSON.stringify([...new Set([...I,w.al])].sort()))}
+console.log('Cifrato',CON?'contatti':w.al);

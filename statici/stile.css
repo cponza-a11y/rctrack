@@ -95,3 +95,4 @@ nav .g{display:flex;align-items:center}nav .g .lo{font-size:23px}footer h2{margi
 footer .ct{margin-top:22px}footer .bt{margin-bottom:14px}footer .bt .b{display:inline-flex;margin:0;padding:0 18px;color:var(--k)}
 
 .gd{margin-top:14px;font-size:15px}.gd summary{width:fit-content;padding:10px 0;font-size:14px;line-height:20px;color:var(--soft);cursor:pointer}.gd summary:hover{color:var(--ru)}.gd p,.gd ul{max-width:50em;margin:0;padding:0 0 12px}.gd ul{list-style:none}.gd li{margin:0 0 8px}.gd a{font-weight:700}
+.cn{margin-bottom:38px;background:#fff;border-radius:14px;padding:0 18px}.cn summary{padding:16px 0;font-weight:700;font-size:18px;cursor:pointer}.cn .b{margin:12px 0 20px;min-height:44px}.cn h3{margin:0 0 8px;font-size:28px}.cg{padding-bottom:22px}.co li>span{display:block;overflow-wrap:anywhere}.co .lk{display:flex;gap:18px}.co a{display:inline-block;padding:5px 0}

@@ -29,7 +29,7 @@ $('ar-entra').onsubmit=async e=>{e.preventDefault();const B=e.target.querySelect
   priv=await C.importKey('pkcs8',d,{name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);$('ar-p').value='';await apri()}
  catch(x){priv=null;err('ar-e2',x==='no'?'Password sbagliata.':'Non riesco a leggere il report. Riprova tra poco.')}
  B.disabled=false;B.textContent='Entra'};
-$('ar-esci').onclick=()=>{priv=null;$('ar-num').replaceChildren();$('ar-corpo').replaceChildren();$('ar-sett').replaceChildren();vista('ar-entra')};
+$('ar-esci').onclick=()=>{priv=null;ATT=[];$('ar-num').replaceChildren();$('ar-corpo').replaceChildren();$('ar-sett').replaceChildren();vista('ar-entra')};
 document.querySelectorAll('.ar-vedi').forEach(c=>c.onchange=()=>c.closest('form').querySelectorAll('.pw').forEach(i=>i.type=c.checked?'text':'password'));
 
 const E=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.append(...c.filter(x=>x!=null&&x!==''));return e};
@@ -48,15 +48,26 @@ const dati=async()=>{try{const[p,g]=await Promise.all([leggi('piste.json'),leggi
  SENZA=g&&PI.length?PI.filter(x=>!g.gare.some(y=>y.p===x.gare&&y.d>=o)).map(x=>x.nome).sort((a,b)=>a.localeCompare(b,'it')):null}catch{}};
 const apre=(u,t)=>/^https?:\/\//.test(u||'')?E('a',{href:u,target:'_blank',rel:'noopener'},t):null;
 const senza=a=>E('ul',{class:'al fb'},...a.map(x=>{const p=PI.find(y=>y.nome===x)||{};return E('li',{},E('b',{},x),E('span',{},apre(p.fb,'Facebook'),apre(p.sito,'Sito web')))}));
+// Contatti dei gestori: quelli sul sito si leggono da piste.json, sempre aggiornati; quelli in attesa stanno cifrati in riservata/contatti.json.
+let ATT=[];const semp=t=>t.toLowerCase().replace(/[^a-z0-9à-ù]/g,''),mailto=m=>E('a',{href:'mailto:'+m},m);
+const chiE=t=>(t||'').split('|').filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*(\d[\d ]{7,})$/);return m?E('span',{},m[1]?m[1]+' ':'',E('a',{href:'tel:+39'+m[2].replace(/ /g,'')},m[2])):E('span',{},x)});
+function contatti(){const cit=p=>(p.dove.match(/\d{5}\s+(.*)$/)||[,p.dove])[1],ord=a=>[...a].sort((x,y)=>x.nome.localeCompare(y.nome,'it')),A=ord(ATT.filter(a=>!PI.some(p=>semp(p.nome)===semp(a.nome)))),S=ord(PI);
+ const riga=(p,d)=>{const e=E('li',{},E('b',{},p.nome),E('span',{},d),...chiE(p.chi),p.email?E('span',{},mailto(p.email)):E('span',{class:'an'},'Email mancante'),E('span',{class:'lk'},apre(p.fb,'Facebook'),apre(p.sito,'Sito web')));e.dataset.q=e.textContent.toLowerCase();return e};
+ const gr=(t,a,d)=>a.length?E('div',{class:'cg'},E('h3',{},`${t} (${a.length})`),E('ul',{class:'al co'},...a.map(p=>riga(p,d(p))))):'',mail=[...new Set([...S,...A].map(p=>p.email).filter(Boolean))];
+ const q=E('input',{type:'search',placeholder:'Pista, città o nome','aria-label':'Cerca un contatto'}),cop=E('button',{type:'button',class:'b s'},`Copia le ${mail.length} email`),
+  x=E('details',{class:'cn'},E('summary',{},`Contatti dei gestori (${S.length+A.length})`),q,cop,gr('Sul sito',S,p=>`${cit(p)}, ${p.regione}`),gr('In attesa di risposta',A,p=>[p.dove,p.stato].filter(Boolean).join('. ')));
+ q.oninput=()=>{const v=q.value.trim().toLowerCase();x.querySelectorAll('.co li').forEach(l=>l.hidden=!l.dataset.q.includes(v));x.querySelectorAll('.cg').forEach(g=>g.hidden=!g.querySelector('li:not([hidden])'))};
+ cop.onclick=async()=>{try{await navigator.clipboard.writeText(mail.join(', '));cop.textContent='Copiate'}catch{cop.textContent='Copia non riuscita'}setTimeout(()=>cop.textContent=`Copia le ${mail.length} email`,2500)};
+ return x}
 function mostra(w,ora){const Z=ora&&SENZA||w.senza;
  $('ar-dal').textContent=`Dal ${f(w.dal,lu)} al ${f(w.al,{...lu,year:'numeric'})}`+(w.nota?'. '+w.nota:'')+'.';
  $('ar-num').replaceChildren(num(w.visite?w.visite.visite:null,'visite al sito',w.visite?`${n(w.visite.pagine)} pagine viste${w.visite.prima!=null?`, prima ${n(w.visite.prima)} visite`:''}`:''),num(w.piste.length,'nuove piste',`${w.totPiste} in tutto`),num(w.gare.length,'nuove gare',`${w.totGare} in calendario`),num(w.follower,'follower Facebook',w.followerPrima!=null?`erano ${n(w.followerPrima)}`:''));
  const g=x=>({t:`${f(x.d,{...lu,year:'numeric'})}, ${x.n||'gara in calendario'}`,d:x.p});
- $('ar-corpo').replaceChildren(E('section',{class:'dec'},E('h2',{},w.decidere.length?'Da decidere':'Niente da decidere'),w.decidere.length?lista(w.decidere):E('p',{},'Questa settimana non ci sono richieste in sospeso.')),
+ $('ar-corpo').replaceChildren(E('section',{class:'dec'},E('h2',{},w.decidere.length?'Da decidere':'Niente da decidere'),w.decidere.length?lista(w.decidere):E('p',{},'Questa settimana non ci sono richieste in sospeso.')),PI.length?contatti():'',
   visite(w.visite),E('div',{class:'a2'},sez('Nuove piste sul sito',w.piste.length?lista(w.piste):vuoto('Nessuna pista nuova.')),sez('Chi ha scritto',w.scritto.length?lista(w.scritto):vuoto('Nessun messaggio dai gestori.'))),
   sez('Nuove gare sul sito',w.gare.length?lista(w.gare.map(g)):vuoto('Nessuna gara nuova.')),
   E('div',{class:'a2'},sez('Prossime gare',w.prossime.length?lista(w.prossime.map(g)):vuoto('Nessuna gara nelle prossime settimane.')),sez(`Piste senza gare (${Z.length})`,senza(Z))))}
-async function apri(){const S=(await leggi('riservata/indice.json')||[]).sort().reverse();if(!S.length)throw 0;const carica=async d=>mostra(await decifra(await leggi(`riservata/${d}.json`)),d===S[0]);await dati();
+async function apri(){const S=(await leggi('riservata/indice.json')||[]).sort().reverse();if(!S.length)throw 0;const carica=async d=>mostra(await decifra(await leggi(`riservata/${d}.json`)),d===S[0]);await dati();try{const c=await leggi('riservata/contatti.json');ATT=c?(await decifra(c)).attesa:[]}catch{ATT=[]}
  await carica(S[0]);$('ar-sett').replaceChildren(...S.map(d=>E('option',{value:d},'Fino al '+f(d,{...lu,year:'numeric'}))));$('ar-sett').onchange=e=>carica(e.target.value).catch(()=>err('ar-dal','Non riesco a leggere questa settimana.'));vista('ar-report');scrollTo(0,0)}
 
 leggi('riservata/chiave.json').then(k=>{chiave=k;vista(k?'ar-entra':'ar-crea')}).catch(()=>err('ar-stato','Non riesco ad aprire l’area riservata. Ricarica la pagina.')).then(()=>{if(chiave!==null||!$('ar-crea').hidden)$('ar-stato').hidden=true});
