@@ -34,8 +34,13 @@ if(f.dataset.m==='pista'){
 }else{
  const S=$('m-pista'),N=$('nuova'),L=$('righe'),T=$('riga');
  const conta=()=>[...L.children].forEach((r,i,a)=>{r.querySelector('legend').textContent=a.length>1?'Gara '+(i+1):'Gara';r.querySelector('.via').hidden=a.length<2});
- const agg=()=>{const r=T.content.firstElementChild.cloneNode(true),[a,b]=r.querySelectorAll('[type=date]');a.min=b.min=[f.dataset.min,new Date().toLocaleDateString('sv-SE')].sort().pop();
-  a.onchange=()=>{b.min=a.value||a.min};r.querySelector('.via').onclick=()=>{r.remove();conta()};L.append(r);conta();return r};
+ // Solo gare da oggi in poi (e mai prima del 2027); l'ultimo giorno non può venire prima del primo
+ const date=r=>{const[a,b]=r.querySelectorAll('[type=date]'),oggi=new Date().toLocaleDateString('sv-SE'),m=[f.dataset.min,oggi].sort().pop();
+  a.min=m;b.min=a.value>m?a.value:m;
+  a.setCustomValidity(a.value&&a.value<m?(m===oggi?'La data è già passata: si inseriscono solo gare da oggi in poi.':'Si inseriscono solo gare dal 2027 in poi.'):'');
+  b.setCustomValidity(b.value&&b.value<b.min?'L’ultimo giorno non può venire prima del primo.':'')};
+ f.querySelector('.inv').addEventListener('click',()=>[...L.children].forEach(date));
+ const agg=()=>{const r=T.content.firstElementChild.cloneNode(true),[a,b]=r.querySelectorAll('[type=date]');a.oninput=b.oninput=a.onchange=b.onchange=()=>date(r);date(r);r.querySelector('.via').onclick=()=>{r.remove();conta()};L.append(r);conta();return r};
  agg();$('altra').onclick=()=>agg().querySelector('input').focus();
  const cambia=()=>mostra(N,S.value==='+');S.onchange=cambia;cambia();
  f.onsubmit=e=>{e.preventDefault();const alt=S.value==='+',n=alt?v('pnome'):S.value;
