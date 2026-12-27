@@ -2,6 +2,8 @@
 
 Ogni post va presentato a Cristian il giorno prima e pubblicato solo dopo il suo ok.
 
+Ogni post, nessuno escluso, invita a seguire la Pagina: una riga breve prima degli hashtag, che dica cosa si trova seguendola. Cambiare le parole da un post all'altro (regola di Cristian, 27 dicembre 2026).
+
 ## Calendario dei post
 
 - Giovedì: le gare della settimana. Primo martedì del mese: le gare del mese. Ogni 15 giorni, di martedì: una pista.
@@ -70,6 +72,8 @@ Prima di partire controlla data e orari con il gestore.
 
 Chi ci sarà? 👇 Buon anno a tutti!
 
+🔔 Segui RC Track: ogni giovedì trovi qui le gare 1:8 della settimana.
+
 #rcoffroad #buggy18 #sicilia #rctrack
 
 ## Giovedì 7 gennaio 2027, 18:30 · statici/social/2027-01-07-samuel-ring.jpg
@@ -83,6 +87,8 @@ Orari, mappa e contatti: https://rc-track.com/piste/samuel-ring-salento
 Prima di partire controlla data e orari con il gestore.
 
 Chi ci sarà? 👇
+
+🔔 Segui la Pagina RC Track per sapere ogni settimana dove si corre.
 
 #rcoffroad #buggy18 #salento #rctrack
 
@@ -105,6 +111,8 @@ https://www.facebook.com/LaloggiaRCtrack
 Prima di partire controlla data e orari con il gestore.
 Chi ci ha già girato? 👇
 
+🔔 Segui RC Track: ogni due settimane ti presentiamo una pista italiana.
+
 #rcoffroad #buggy18 #piemonte #rctrack
 
 ## Giovedì 14 gennaio 2027, 18:30 · statici/social/2027-01-14-nitropark-pietrasanta.jpg
@@ -118,5 +126,7 @@ Mappa e contatti: https://rc-track.com/piste/nitropark-pietrasanta
 Prima di partire controlla data e orari con il gestore.
 
 Chi ci sarà? 👇
+
+🔔 Non perderti la prossima gara: segui RC Track, le trovi qui ogni giovedì.
 
 #rcoffroad #buggy18 #toscana #rctrack
