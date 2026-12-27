@@ -73,3 +73,7 @@ footer .w{display:grid;grid-template-columns:1fr 1.6fr;gap:26px 50px}footer h2{f
 .mod [hidden]{display:none}.inv{min-width:min(100%,280px)}
 #fatto{scroll-margin-top:60px;outline:0}#fatto ol{margin:14px 0 20px;padding-left:22px;font-size:18px}#fatto li{margin-bottom:6px}#m-txt{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "DM Sans",sans-serif;background:var(--k2);border-radius:12px;padding:16px;margin:20px 0 0}
 @media(max-width:600px){.cm .m3{grid-column:span 6}.cm .m2.c3{grid-column:span 3}.cm .m2.c6{grid-column:span 6}}
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}@media(max-width:600px){.zone{grid-template-columns:1fr}}
+.zona label{position:relative;display:grid;place-items:center;height:170px;margin-top:4px;padding:10px;background:#fff;border:2px dashed #a8998c;border-radius:14px;text-align:center;font-size:16px;cursor:pointer}.zona label:hover,.zona label:focus-within{border-color:var(--ru)}
+.zona label img{max-width:100%;height:146px;object-fit:contain}.mod .zona input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}.zona .via{float:none;padding:0}.ze{color:var(--ru);font-weight:700}
+.trap{position:absolute;left:-9999px}.inv:disabled{opacity:.6}

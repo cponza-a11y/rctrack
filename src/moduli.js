@@ -8,10 +8,24 @@ function pronto(o,righe){ogg=o;testo=righe.join('\n');
  $('m-app').href=`mailto:${A}?subject=${q(o)}&body=${b}`;$('m-gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${A}&su=${q(o)}&body=${b}`;
  $('m-txt').textContent=testo;$('fatto').hidden=false;$('m-cop').textContent='Copia il testo';$('fatto').scrollIntoView();$('fatto').focus({preventScroll:true})}
 $('m-cop').onclick=async()=>{try{await navigator.clipboard.writeText(`${ogg}\n\n${testo}`);$('m-cop').textContent='Testo copiato'}catch{getSelection().selectAllChildren($('m-txt'));$('m-cop').textContent='Testo selezionato: copialo'}};
-f.addEventListener('input',()=>{$('fatto').hidden=true});
+f.addEventListener('input',()=>{$('fatto').hidden=true;if($('ok'))$('ok').hidden=true});
 const chi=()=>['','CHI INVIA (da non pubblicare)',`Nome: ${v('mitt')}`,`Recapito: ${v('mrec')}`,...(v('note')?['','NOTE',v('note')]:[])];
 
 if(f.dataset.m==='pista'){
+ // Logo e foto: ridotti nel browser prima dell'invio (logo PNG, foto JPEG)
+ const file={};
+ const riduci=(x,n)=>new Promise((ok,no)=>{const u=URL.createObjectURL(x),i=new Image();i.onerror=()=>{URL.revokeObjectURL(u);no()};i.onload=()=>{const M=n==='logo'?1200:2000,k=Math.min(1,M/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k)||M;c.height=Math.round(i.naturalHeight*k)||M;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(n==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88))};i.src=u});
+ const lavori=new Set;
+ f.querySelectorAll('.zona').forEach(z=>{const n=z.dataset.z,i=z.querySelector('input'),m=z.querySelector('img'),t=z.querySelector('.zt'),b=z.querySelector('.via'),er=z.querySelector('.ze');
+  const vuoi=d=>{if(d)file[n]=d;else delete file[n];m.hidden=!d;if(d)m.src=d;else m.removeAttribute('src');t.hidden=!!d;b.hidden=!d};
+  i.onchange=()=>{const x=i.files[0];if(!x)return;er.textContent='';const w=riduci(x,n).then(vuoi).catch(()=>{vuoi();er.textContent='Non riesco a leggere questo file. Prova con un’immagine JPG o PNG.'}).finally(()=>{i.value='';lavori.delete(w)});lavori.add(w)};
+  b.onclick=()=>{vuoi();er.textContent='';f.dispatchEvent(new Event('input'))}});
+ const manda=async(o,R)=>{const B=f.querySelector('.inv');B.disabled=true;B.textContent='Invio in corso...';
+  try{await Promise.all(lavori);if(!f.dataset.u)throw 0;const p={oggetto:o,testo:R.join('\n'),web:v('web')};for(const n in file){const[h,d]=file[n].split(',');p[n]={tipo:h.slice(5,h.indexOf(';')),dati:d}}
+   const x=await fetch(f.dataset.u,{method:'POST',body:JSON.stringify(p)}),y=await x.json();if(!y.ok)throw 0;
+   $('fatto').hidden=true;$('ok').hidden=false;$('ok').scrollIntoView();$('ok').focus({preventScroll:true})}
+  catch{pronto(o,[...R,...(Object.keys(file).length?['','(allegare logo e foto a questa email)']:[])])}
+  B.disabled=false;B.textContent='Invia'};
  const C=[['nome','Nome pista'],['via','Via e numero'],['cap','CAP'],['citta','Città'],['prov','Provincia'],['regione','Regione'],['mappa','Link Google Maps'],['chi','Referente e telefono'],['email','Email'],['orari','Giorni e orari'],['affiliazione','Affiliazione'],['fb','Facebook'],['sito','Sito web']];
  const ser=()=>[...f.querySelectorAll('[name=ser]:checked')].map(x=>x.value).join(', '),leggi=()=>({...Object.fromEntries(C.map(([k])=>[k,v(k)])),ser:ser()});
  const OBB=['nome','via','cap','citta','prov','regione','chi','orari'];let P=[],prima=null;
@@ -23,7 +37,7 @@ if(f.dataset.m==='pista'){
  f.onsubmit=e=>{e.preventDefault();const d=leggi(),K=[...C,['ser','Servizi']];
   const R=prima?K.filter(([k])=>d[k]!==prima[k]).map(([k,t])=>`${t}: ${d[k]||'(da togliere)'}`):K.map(([k,t])=>`${t}: ${d[k]||'-'}`);
   const n=prima?prima.nome:d.nome;
-  pronto(prima?`Aggiornamento pista: ${n}`:`Nuova pista: ${n}`,[prima?`AGGIORNAMENTO PISTA: ${n}`:`NUOVA PISTA: ${n}`,'',...(R.length?R:['Dati confermati, nessuna modifica']),'','(allegare foto e logo a questa email, se ci sono)'])}
+  manda(prima?`Aggiornamento pista: ${n}`:`Nuova pista: ${n}`,[prima?`AGGIORNAMENTO PISTA: ${n}`:`NUOVA PISTA: ${n}`,'',...(R.length?R:['Dati confermati, nessuna modifica'])])}
 }else{
  const S=$('m-pista'),N=$('nuova'),L=$('righe'),T=$('riga');
  const conta=()=>[...L.children].forEach((r,i,a)=>{r.querySelector('legend').textContent=a.length>1?'Gara '+(i+1):'Gara';r.querySelector('.via').hidden=a.length<2});
