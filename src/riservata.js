@@ -1,7 +1,7 @@
 // Area riservata. La password non lascia mai il dispositivo: apre una chiave privata cifrata (riservata/chiave.json),
 // che a sua volta decifra i report (riservata/AAAA-MM-GG.json). I report li cifra servizi/cifra-report.mjs con la sola chiave pubblica.
 {
-const $=i=>document.getElementById(i),C=crypto.subtle,te=new TextEncoder,GIRI=1000000;
+const $=i=>document.getElementById(i),C=crypto.subtle,te=new TextEncoder,GIRI=3000000;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const daPassword=async(p,sale,giri)=>C.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sale,iterations:giri},await C.importKey('raw',te.encode(p.normalize('NFKC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 const codice=async pub=>{const h=new Uint8Array(await C.digest('SHA-256',un(pub)));return String((h[0]*65536+h[1]*256+h[2])%1000000).padStart(6,'0')};
@@ -13,8 +13,8 @@ async function decifra(x){const e=await C.importKey('spki',un(x.eph),{name:'ECDH
  return JSON.parse(new TextDecoder().decode(await C.decrypt({name:'AES-GCM',iv:un(x.iv)},k,un(x.dati))))}
 
 $('ar-crea').onsubmit=async e=>{e.preventDefault();const p=$('ar-p1').value,B=e.target.querySelector('button');err('ar-e1','');
- if(p.length<12)return err('ar-e1','Servono almeno 12 caratteri. Vanno bene tre o quattro parole.');
- if(new Set(p.toLowerCase()).size<6||/^(.+?)\1+$/.test(p))return err('ar-e1','È troppo facile da indovinare: usa parole diverse.');
+ if(p.length<6)return err('ar-e1','Servono almeno 6 caratteri.');
+ if(new Set(p.toLowerCase()).size<4||/^(123456|654321|qwert|passwo|rctrack|rc-?track|cristian)/i.test(p))return err('ar-e1','È troppo facile da indovinare: mescola lettere e numeri.');
  if(p!==$('ar-p2').value)return err('ar-e1','Le due password non sono uguali.');
  B.disabled=true;B.textContent='Un momento...';
  try{const K=await C.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),pub=b64(await C.exportKey('spki',K.publicKey)),sale=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),
