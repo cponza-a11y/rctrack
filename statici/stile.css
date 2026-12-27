@@ -94,4 +94,4 @@ footer .w{display:grid;grid-template-columns:1fr 1.6fr;gap:26px 50px}footer h2{f
 nav .g{display:flex;align-items:center}nav .g .lo{font-size:23px}footer h2{margin-bottom:12px}
 footer .ct{margin-top:22px}footer .bt{margin-bottom:14px}footer .bt .b{display:inline-flex;margin:0;padding:0 18px;color:var(--k)}
 
-.gd{max-width:44em;margin-top:clamp(40px,6vw,72px)}.gd h3{font-size:28px;margin:26px 0 8px}.gd p{font-size:18px;line-height:1.6;margin:12px 0 0}.gd a{font-weight:700}
+.gd{margin-top:32px;background:#fff;border-radius:14px}.gd summary{padding:16px 18px;font-weight:700;cursor:pointer}.gd p,.gd ul{max-width:46em;margin:0;padding:0 18px 14px}.gd ul{list-style:none}.gd li{margin:0 0 10px}.gd a{font-weight:700}
