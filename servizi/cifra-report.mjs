@@ -5,6 +5,8 @@ import fs from 'node:fs';const C=crypto.subtle,te=new TextEncoder,b=x=>Buffer.fr
 const w=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),k=JSON.parse(fs.readFileSync(R+'chiave.json','utf8'));
 const CON=process.argv[3]==='contatti';
 if(CON){if(!Array.isArray(w.attesa)||w.attesa.some(x=>!x.nome))throw Error('contatti non validi')}else{for(const c of['dal','al','totPiste','totGare','piste','gare','decidere','scritto','prossime','senza'])if(w[c]===undefined)throw Error('manca il campo '+c);
+// "k" è la chiave stabile di ogni voce da decidere: se Cristian l'ha già spuntata, la stessa chiave la tiene nascosta anche nei report dopo.
+if(w.decidere.some(x=>!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(x.k||'')))throw Error('ogni voce di "decidere" deve avere anche "k", chiave stabile "pista/argomento" in minuscolo con trattini, uguale ogni settimana per la stessa richiesta, es. "ufo-arena/dati-mancanti"');
 if(!/^\d{4}-\d\d-\d\d$/.test(w.al))throw Error('data "al" non valida')}
 const E=await C.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),P=await C.importKey('spki',Buffer.from(k.pub,'base64'),{name:'ECDH',namedCurve:'P-256'},false,[]);
 const sale=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),s=await C.deriveBits({name:'ECDH',public:P},E.privateKey,256);
