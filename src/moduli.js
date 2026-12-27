@@ -1,6 +1,6 @@
 // Moduli "Inserisci la tua pista" e "Inserisci una gara": preparano un'email per RCTRACK, senza salvare dati sul sito
 (()=>{const $=i=>document.getElementById(i),f=$('mod');if(!f)return;
-const A='rctrack.italia@gmail.com',DC='Da confermare con il gestore',v=n=>(f.elements[n]?.value||'').trim(),it=d=>d.split('-').reverse().join('/');
+const A='rctrack.italia@gmail.com',v=n=>(f.elements[n]?.value||'').trim(),it=d=>d.split('-').reverse().join('/');
 const mostra=(e,si)=>{e.hidden=!si;e.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=!si)};
 let testo='',ogg='';
 function pronto(o,righe){ogg=o;testo=righe.join('\n');
@@ -28,16 +28,8 @@ if(f.dataset.m==='pista'){
   B.disabled=false;B.textContent='Invia'};
  const C=[['nome','Nome pista'],['via','Via e numero'],['cap','CAP'],['citta','Città'],['prov','Provincia'],['regione','Regione'],['mappa','Link Google Maps'],['chi','Referente e telefono'],['email','Email'],['orari','Giorni e orari'],['affiliazione','Affiliazione'],['fb','Facebook'],['sito','Sito web']];
  const ser=()=>[...f.querySelectorAll('[name=ser]:checked')].map(x=>x.value).join(', '),leggi=()=>({...Object.fromEntries(C.map(([k])=>[k,v(k)])),ser:ser()});
- const OBB=['nome','via','cap','citta','prov','regione','chi','orari'];let P=[],prima=null;
- const carica=n=>{const p=P.find(x=>x.nome===n);f.querySelectorAll('[name=ser]').forEach(x=>x.checked=!!p&&(p.servizi||'').split('|').includes(x.value));
-  const m=p?.dove.match(/^(.*?),?\s*(\d{5})\s+(.*?)\s*\((\w\w)\)$/),d=p?{...p,via:m?m[1]:p.dove,cap:m?.[2],citta:m?.[3],prov:m?.[4],chi:p.chi.replace(/\|/g,' / ')}:{};
-  for(const[k]of C)f.elements[k].value=d[k]&&d[k]!==DC?d[k]:'';for(const k of OBB)f.elements[k].required=!p;prima=p?leggi():null};
- const S=$('m-pista');S.onchange=()=>carica(S.value);
- fetch('piste.json').then(r=>r.json()).then(p=>{P=p;S.disabled=false;const s=new URLSearchParams(location.search).get('pista');if(s){const o=[...S.options].find(o=>o.dataset.s===s);if(o){S.value=o.value;carica(o.value)}}}).catch(()=>{});
- f.onsubmit=e=>{e.preventDefault();const d=leggi(),K=[...C,['ser','Servizi']];
-  const R=prima?K.filter(([k])=>d[k]!==prima[k]).map(([k,t])=>`${t}: ${d[k]||'(da togliere)'}`):K.map(([k,t])=>`${t}: ${d[k]||'-'}`);
-  const n=prima?prima.nome:d.nome;
-  manda(prima?`Aggiornamento pista: ${n}`:`Nuova pista: ${n}`,[prima?`AGGIORNAMENTO PISTA: ${n}`:`NUOVA PISTA: ${n}`,'',...(R.length?R:['Dati confermati, nessuna modifica'])])}
+ f.onsubmit=e=>{e.preventDefault();const d=leggi(),n=d.nome;
+  manda(`Nuova pista: ${n}`,[`NUOVA PISTA: ${n}`,'',...[...C,['ser','Servizi']].map(([k,t])=>`${t}: ${d[k]||'-'}`)])}
 }else{
  const S=$('m-pista'),N=$('nuova'),L=$('righe'),T=$('riga');
  const conta=()=>[...L.children].forEach((r,i,a)=>{r.querySelector('legend').textContent=a.length>1?'Gara '+(i+1):'Gara';r.querySelector('.via').hidden=a.length<2});
