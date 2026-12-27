@@ -23,7 +23,7 @@ if(f.dataset.m==='pista'){
  f.onsubmit=e=>{e.preventDefault();const d=leggi(),K=[...C,['ser','Servizi']];
   const R=prima?K.filter(([k])=>d[k]!==prima[k]).map(([k,t])=>`${t}: ${d[k]||'(da togliere)'}`):K.map(([k,t])=>`${t}: ${d[k]||'-'}`);
   const n=prima?prima.nome:d.nome;
-  pronto(prima?`Aggiornamento pista: ${n}`:`Nuova pista: ${n}`,[prima?`AGGIORNAMENTO PISTA: ${n}`:`NUOVA PISTA: ${n}`,'',...(R.length?R:['Dati confermati, nessuna modifica']),'',`Foto e logo pubblicabili su sito e pagina Facebook RCTRACK: ${v('foto')}`,...(v('foto')==='Non ne invio'?[]:['(allegare foto e logo a questa email)']),...chi()])}
+  pronto(prima?`Aggiornamento pista: ${n}`:`Nuova pista: ${n}`,[prima?`AGGIORNAMENTO PISTA: ${n}`:`NUOVA PISTA: ${n}`,'',...(R.length?R:['Dati confermati, nessuna modifica']),'','(allegare foto e logo a questa email, se ci sono)'])}
 }else{
  const S=$('m-pista'),N=$('nuova'),L=$('righe'),T=$('riga');
  const conta=()=>[...L.children].forEach((r,i,a)=>{r.querySelector('legend').textContent=a.length>1?'Gara '+(i+1):'Gara';r.querySelector('.via').hidden=a.length<2});
