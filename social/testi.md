@@ -14,11 +14,12 @@ Ogni post va presentato a Cristian il giorno prima e pubblicato solo dopo il suo
 | gio 31 dicembre, 12:30 | Trofeo della Befana, Nitroff Park |
 | gio 7 gennaio, 18:30 | Secondo Trofeo del Salento, Samuel Ring |
 | mar 12 gennaio, 18:30 | Pista: La Loggia RC Track |
-| gio 14 gennaio, 18:30 | Pista: Nitrocross |
+| gio 14 gennaio, 18:30 | Befana ritardataria, Nitropark Pietrasanta |
 | gio 21 gennaio, 18:30 | 3° Trofeo GIMAR, Nitroplaza |
 | mar 26 gennaio, 18:30 | Pista: AOL Club Policoro |
 | gio 28 gennaio, 18:30 | Memorial Claudio Ferri e gara a Buggylandia |
 | mar 2 febbraio, 18:30 | Le gare di febbraio |
+| gio 4 febbraio, 18:30 | Pista: Nitrocross |
 
 Piste già presentate o assegnate: La Loggia RC Track, Nitrocross, AOL Club Policoro
 
@@ -28,8 +29,8 @@ Piste già presentate o assegnate: La Loggia RC Track, Nitrocross, AOL Club Poli
 
 Su RCTRACK trovi le piste RC off-road italiane e le gare buggy 1:8 del 2027, tutto in un posto solo e gratis:
 
-📍 31 piste in 15 regioni, con mappa e contatti
-📅 42 gare già in calendario
+📍 35 piste in 15 regioni, con mappa e contatti
+📅 55 gare già in calendario
 
 Trova la tua pista: https://rc-track.com
 
@@ -45,6 +46,7 @@ Hai una pista o organizzi una gara 1:8? Scrivici a rctrack.italia@gmail.com, la 
 
 3 gennaio · Trofeo della Befana · Nitroff Park
 10 gennaio · Secondo Trofeo del Salento · Samuel Ring Salento
+17 gennaio · Befana ritardataria · Nitropark Pietrasanta
 23-24 gennaio · 3° Trofeo GIMAR · Nitroplaza
 31 gennaio · 7° Memorial Claudio Ferri · La Rampa
 31 gennaio · Gara Off Road Buggy 1/8 · Buggylandia
@@ -104,3 +106,17 @@ Prima di partire controlla data e orari con il gestore.
 Chi ci ha già girato? 👇
 
 #rcoffroad #buggy18 #piemonte #rctrack
+
+## Giovedì 14 gennaio 2027, 18:30 · statici/social/2027-01-14-nitropark-pietrasanta.jpg
+
+🏁 Domenica 17 gennaio si corre in Toscana: Befana ritardataria, al Nitropark Pietrasanta (LU).
+
+Il gruppo Facebook della pista:
+https://www.facebook.com/share/g/1L4DczsPCZ/
+
+Mappa e contatti: https://rc-track.com/piste/nitropark-pietrasanta
+Prima di partire controlla data e orari con il gestore.
+
+Chi ci sarà? 👇
+
+#rcoffroad #buggy18 #toscana #rctrack
