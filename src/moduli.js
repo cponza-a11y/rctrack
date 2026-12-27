@@ -29,7 +29,7 @@ if(f.dataset.m==='pista'){
  const C=[['nome','Nome pista'],['via','Via e numero'],['cap','CAP'],['citta','Città'],['prov','Provincia'],['regione','Regione'],['mappa','Link Google Maps'],['chi','Referente e telefono'],['email','Email'],['orari','Giorni e orari'],['affiliazione','Affiliazione'],['fb','Facebook'],['sito','Sito web']];
  const ser=()=>[...f.querySelectorAll('[name=ser]:checked')].map(x=>x.value).join(', '),leggi=()=>({...Object.fromEntries(C.map(([k])=>[k,v(k)])),ser:ser()});
  f.onsubmit=e=>{e.preventDefault();const d=leggi(),n=d.nome;
-  manda(`Nuova pista: ${n}`,[`NUOVA PISTA: ${n}`,'',...[...C,['ser','Servizi']].map(([k,t])=>`${t}: ${d[k]||'-'}`)])}
+  manda(`Nuova pista: ${n}`,[`NUOVA PISTA: ${n}`,'',...[...C,['ser','Servizi']].map(([k,t])=>`${t}: ${d[k]||'-'}`),...(v('note')?['','NOTE',v('note')]:[])])}
 }else{
  const S=$('m-pista'),N=$('nuova'),L=$('righe'),T=$('riga');
  const conta=()=>[...L.children].forEach((r,i,a)=>{r.querySelector('legend').textContent=a.length>1?'Gara '+(i+1):'Gara';r.querySelector('.via').hidden=a.length<2});
