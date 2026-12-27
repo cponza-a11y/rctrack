@@ -42,15 +42,21 @@ function visite(v){if(!v)return sez('Visite al sito',vuoto('Il contatore è atti
  const M=Math.max(1,...v.giorni.map(g=>g.v)),s=sez('Visite al sito',E('div',{class:'agg'},...v.giorni.map(g=>{const i=E('i');i.style.height=Math.round(g.v/M*120)+'px';return E('div',{},E('b',{},n(g.v)),i,f(g.d,{weekday:'short'}))})));
  s.append(E('div',{class:'a2'},v.top?.length?E('div',{},E('h3',{},'Pagine più viste'),lista(v.top)):'',v.da?.length?E('div',{},E('h3',{},'Da dove arrivano'),lista(v.da)):''));
  s.append(vuoto('Il contatore è anonimo e senza cookie: conta le visite, non le singole persone. Chi torna più volte viene contato ogni volta.'+(v.nota?' '+v.nota:'')));return s}
-function mostra(w){
+// Piste senza gare: nell'ultima settimana l'elenco è quello di oggi, nelle precedenti quello salvato nel report.
+let PI=[],SENZA=null;
+const dati=async()=>{try{const[p,g]=await Promise.all([leggi('piste.json'),leggi('gare.json')]),o=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});PI=p||[];
+ SENZA=g&&PI.length?PI.filter(x=>!g.gare.some(y=>y.p===x.gare&&y.d>=o)).map(x=>x.nome).sort((a,b)=>a.localeCompare(b,'it')):null}catch{}};
+const apre=(u,t)=>/^https?:\/\//.test(u||'')?E('a',{href:u,target:'_blank',rel:'noopener'},t):null;
+const senza=a=>E('ul',{class:'al fb'},...a.map(x=>{const p=PI.find(y=>y.nome===x)||{};return E('li',{},E('b',{},x),E('span',{},apre(p.fb,'Facebook'),apre(p.sito,'Sito web')))}));
+function mostra(w,ora){const Z=ora&&SENZA||w.senza;
  $('ar-dal').textContent=`Dal ${f(w.dal,lu)} al ${f(w.al,{...lu,year:'numeric'})}`+(w.nota?'. '+w.nota:'')+'.';
  $('ar-num').replaceChildren(num(w.visite?w.visite.visite:null,'visite al sito',w.visite?`${n(w.visite.pagine)} pagine viste${w.visite.prima!=null?`, prima ${n(w.visite.prima)} visite`:''}`:''),num(w.piste.length,'nuove piste',`${w.totPiste} in tutto`),num(w.gare.length,'nuove gare',`${w.totGare} in calendario`),num(w.follower,'follower Facebook',w.followerPrima!=null?`erano ${n(w.followerPrima)}`:''));
  const g=x=>({t:`${f(x.d,{...lu,year:'numeric'})}, ${x.n||'gara in calendario'}`,d:x.p});
  $('ar-corpo').replaceChildren(E('section',{class:'dec'},E('h2',{},w.decidere.length?'Da decidere':'Niente da decidere'),w.decidere.length?lista(w.decidere):E('p',{},'Questa settimana non ci sono richieste in sospeso.')),
   visite(w.visite),E('div',{class:'a2'},sez('Nuove piste sul sito',w.piste.length?lista(w.piste):vuoto('Nessuna pista nuova.')),sez('Chi ha scritto',w.scritto.length?lista(w.scritto):vuoto('Nessun messaggio dai gestori.'))),
   sez('Nuove gare sul sito',w.gare.length?lista(w.gare.map(g)):vuoto('Nessuna gara nuova.')),
-  E('div',{class:'a2'},sez('Prossime gare',w.prossime.length?lista(w.prossime.map(g)):vuoto('Nessuna gara nelle prossime settimane.')),sez(`Piste senza gare (${w.senza.length})`,E('ul',{class:'chip'},...w.senza.map(x=>E('li',{},x))))))}
-async function apri(){const S=(await leggi('riservata/indice.json')||[]).sort().reverse();if(!S.length)throw 0;const carica=async d=>mostra(await decifra(await leggi(`riservata/${d}.json`)));
+  E('div',{class:'a2'},sez('Prossime gare',w.prossime.length?lista(w.prossime.map(g)):vuoto('Nessuna gara nelle prossime settimane.')),sez(`Piste senza gare (${Z.length})`,senza(Z))))}
+async function apri(){const S=(await leggi('riservata/indice.json')||[]).sort().reverse();if(!S.length)throw 0;const carica=async d=>mostra(await decifra(await leggi(`riservata/${d}.json`)),d===S[0]);await dati();
  await carica(S[0]);$('ar-sett').replaceChildren(...S.map(d=>E('option',{value:d},'Fino al '+f(d,{...lu,year:'numeric'}))));$('ar-sett').onchange=e=>carica(e.target.value).catch(()=>err('ar-dal','Non riesco a leggere questa settimana.'));vista('ar-report');scrollTo(0,0)}
 
 leggi('riservata/chiave.json').then(k=>{chiave=k;vista(k?'ar-entra':'ar-crea')}).catch(()=>err('ar-stato','Non riesco ad aprire l’area riservata. Ricarica la pagina.')).then(()=>{if(chiave!==null||!$('ar-crea').hidden)$('ar-stato').hidden=true});
