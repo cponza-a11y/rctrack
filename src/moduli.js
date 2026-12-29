@@ -8,6 +8,7 @@ function pronto(o,righe){ogg=o;testo=righe.join('\n');
  $('m-app').href=`mailto:${A}?subject=${q(o)}&body=${b}`;$('m-gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${A}&su=${q(o)}&body=${b}`;
  $('m-txt').textContent=testo;$('fatto').hidden=false;$('m-cop').textContent='Copia il testo';$('fatto').scrollIntoView();$('fatto').focus({preventScroll:true})}
 $('m-cop').onclick=async()=>{try{await navigator.clipboard.writeText(`${ogg}\n\n${testo}`);$('m-cop').textContent='Testo copiato'}catch{getSelection().selectAllChildren($('m-txt'));$('m-cop').textContent='Testo selezionato: copialo'}};
+$('cl').onclick=async()=>{try{await navigator.clipboard.writeText($('lk').textContent);$('cl').textContent='Link copiato'}catch{getSelection().selectAllChildren($('lk'));$('cl').textContent='Link selezionato: copialo'}};
 f.addEventListener('input',()=>{$('fatto').hidden=true;if($('ok'))$('ok').hidden=true});
 const note=()=>v('note')?['','NOTE',v('note')]:[];
 
