@@ -10,7 +10,7 @@ Standard per ogni pista: foto `statici/foto/NOME.jpg` 860x474, logo `statici/log
 
 Indirizzo (campo `dove`): `Via, CAP Città (PR)`. Nella scheda esce su due righe: la via, poi CAP, città e provincia.
 
-Campo facoltativo `note`: breve descrizione della pista, esce nella scheda come "La pista".
+Scheda uguale per tutte le piste, senza eccezioni: orari, referente, email, servizi, affiliazione. Se un dato manca il campo resta vuoto: niente frasi al suo posto e niente sezioni in più.
 
 A ogni modifica dei dati il sito si rigenera e va online da solo.
 

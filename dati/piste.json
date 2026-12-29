@@ -46,7 +46,7 @@
   "regione": "Piemonte",
   "dove": "Via Saini, 28012 Cressa (NO)",
   "chi": "Off Road Cressa 346 366 0372",
-  "orari": "Da confermare con il gestore",
+  "orari": "",
   "mappa": "https://www.google.com/maps/search/?api=1&query=Via+Saini+Cressa+NO",
   "fb": "https://www.facebook.com/profile.php?id=100083077283153",
   "gare": "Off Road Cressa"
@@ -375,8 +375,8 @@
   "nome": "Nitroplaza",
   "regione": "Campania",
   "dove": "Via vicinale Arcamona (da verificare), ingresso da Mariglianella, 80034 Marigliano (NA)",
-  "chi": "Contatta la pista dalla pagina Facebook",
-  "orari": "Da confermare con il gestore",
+  "chi": "",
+  "orari": "",
   "servizi": "Box|Area ristoro|Parcheggio",
   "affiliazione": "AMSCI",
   "mappa": "https://www.google.com/maps/search/?api=1&query=Nitroplaza+Off+Road+Marigliano",
@@ -388,8 +388,8 @@
   "nome": "Buggylandia",
   "regione": "Toscana",
   "dove": "Castel del Bosco, 56020 Montopoli in Val d’Arno (PI)",
-  "chi": "Contatta la pista dalla pagina Facebook",
-  "orari": "Da confermare con il gestore",
+  "chi": "",
+  "orari": "",
   "mappa": "https://www.google.com/maps/search/?api=1&query=Buggylandia+rc+track+Castel+del+Bosco",
   "fb": "https://www.facebook.com/groups/1776287199339219/",
   "gare": "Buggylandia"
@@ -415,7 +415,7 @@
   "regione": "Lazio",
   "dove": "Via dei Rimessini 10, 00066 Manziana (RM)",
   "chi": "Enzo 335 367190",
-  "orari": "Da confermare con il gestore",
+  "orari": "",
   "mappa": "https://www.google.com/maps/search/?api=1&query=Via+dei+Rimessini+10+00066+Manziana",
   "fb": "https://www.facebook.com/Martenzclub",
   "email": "martenzclub@gmail.com",
@@ -428,7 +428,7 @@
   "regione": "Toscana",
   "dove": "Loc. Casa Mora, 58043 Castiglione della Pescaia (GR)",
   "chi": "Casa Mora Track RC 333 6811510",
-  "orari": "Da confermare con il gestore",
+  "orari": "",
   "mappa": "https://www.google.com/maps/search/?api=1&query=Casa+Mora+58043+Castiglione+della+Pescaia",
   "fb": "https://www.facebook.com/profile.php?id=61586645049695",
   "email": "salvatore.liggieri@alice.it",
@@ -440,7 +440,7 @@
   "regione": "Toscana",
   "dove": "Via Enrico Fermi 15B, 57016 Rosignano Solvay (LI)",
   "chi": "Circolo ARCI Le Pescine 0586 761469",
-  "orari": "Da confermare con il gestore",
+  "orari": "",
   "affiliazione": "ARCI",
   "mappa": "https://www.google.com/maps/search/?api=1&query=Le+Pescine+Off-Road+Rosignano+Solvay&query_place_id=ChIJJ6wc4ur71RIRluPaLDL5AZg",
   "fb": "https://www.facebook.com/profile.php?id=100075697312681",
@@ -471,7 +471,6 @@
   "mappa": "https://maps.app.goo.gl/K13qHdpMnRkn9EW98",
   "fb": "https://www.facebook.com/share/g/1L4DczsPCZ/",
   "email": "fantozziedoardo@gmail.com",
-  "note": "Impianto sportivo con pista buggy 1/8, pista scaler 1/10, pista rally 1/10 e pista movimento terra. A meno di 2 km dall’uscita autostradale Versilia.",
   "gare": "Nitropark Pietrasanta"
  },
  {
@@ -485,7 +484,6 @@
   "mappa": "https://maps.app.goo.gl/aqVrKpvicsFwLabaA",
   "email": "info@3emodels.it",
   "sito": "https://www.3emodels.it/offpark-pistoia/",
-  "note": "Circuito off-road riservato agli automodelli elettrici.",
   "gare": "Off Park Pistoia"
  },
  {
@@ -501,7 +499,6 @@
   "fb": "https://www.facebook.com/Temrcverona/",
   "email": "teamrc.offroad@virgilio.it",
   "sito": "https://rcoffroadverona.com",
-  "note": "Area box coperta e illuminata, stazione di ricarica e area di pulizia. Parcheggio gratuito, anche per i camper. A 2,7 km dalla stazione di Verona Porta Nuova.",
   "gare": "Team RC Off-Road Verona"
  }
 ]
