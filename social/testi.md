@@ -42,7 +42,7 @@ Hai una pista o organizzi una gara 1:8? Scrivici a rctrack.italia@gmail.com, la 
 
 #rcoffroad #buggy18 #modellismo #rctrack
 
-## Martedì 29 dicembre 2026, 18:30 · statici/social/2026-12-29-gare-gennaio.jpg
+## Martedì 29 dicembre 2026, 18:30 · statici/social/2026-12-29-gare-gennaio-v2.jpg
 
 📅 Le gare di gennaio 2027, buggy 1:8 off-road
 
