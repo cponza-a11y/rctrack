@@ -6,31 +6,39 @@ Ogni post, nessuno escluso, invita a seguire la Pagina: una riga breve prima deg
 
 ## Locandina master delle gare
 
-Scelta da Cristian il 29 dicembre 2026, vale per tutti i post del giovedì con le gare del weekend, da 1 a 4 gare:
+Scelta da Cristian il 29 dicembre 2026, vale per tutti i post con le gare del weekend, da 1 a 4 gare:
 
 `python3 social/weekend.py AAAA-MM-GG AAAA-MM-GG-weekend`
 
-La prima data è un giorno della settimana della gara, la seconda è il giorno del post. Quattro foto a rotazione fissa 1-2-3-4, scelte da sole a partire dal 10 gennaio 2027. Nome, data e luogo arrivano dal calendario. Non cambiare la grafica.
+La prima data è un giorno della settimana della gara, la seconda è il giorno del post. Le quattro locandine di gennaio sono già pronte e hanno nel nome la data del vecchio programma: usarle così. Quattro foto a rotazione fissa 1-2-3-4, scelte da sole a partire dal 10 gennaio 2027. Nome, data e luogo arrivano dal calendario. Non cambiare la grafica.
 
 ## Calendario dei post
 
-- Giovedì: le gare della settimana. Primo martedì del mese: le gare del mese. Ogni 15 giorni, di martedì: una pista.
-- Settimana senza gare: due piste (martedì e giovedì) al posto della gara.
+Programma deciso da Cristian il 29 dicembre 2026 (sostituisce quello precedente):
+
+- Primo lunedì del mese, 18:30: le gare del mese.
+- Ogni martedì, 18:30: un solo post, le gare del weekend. Se nel weekend non ci sono gare, una pista.
+- Se il lunedì è uscito il post del mese, il post del martedì si sposta al giovedì di quella settimana, 18:30.
 
 | Data | Post |
 |---|---|
 | lun 28 dicembre, 18:30 | Trova la tua pista (campagna, da fissare in alto) |
-| mar 29 dicembre, 18:30 | Le gare di gennaio |
+| mar 29 dicembre | Le gare di gennaio (già uscito: lunedì 4 gennaio nessun post) |
 | gio 31 dicembre | Nessun post (deciso da Cristian il 29 dicembre 2026) |
 | ven 1 gennaio, 11:00 | Auguri di buon anno (già programmato il 29 dicembre 2026) |
-| gio 7 gennaio, 18:30 | Secondo Trofeo del Salento, Samuel Ring |
-| mar 12 gennaio, 18:30 | Pista: La Loggia RC Track |
-| gio 14 gennaio, 18:30 | Befana ritardataria, Nitropark Pietrasanta |
-| gio 21 gennaio, 18:30 | 3° Trofeo GIMAR, Nitroplaza |
-| mar 26 gennaio, 18:30 | Pista: AOL Club Policoro |
-| gio 28 gennaio, 18:30 | Memorial Claudio Ferri e gara a Buggylandia |
-| mar 2 febbraio, 18:30 | Le gare di febbraio |
-| gio 4 febbraio, 18:30 | Pista: Nitrocross |
+| mar 5 gennaio, 18:30 | Secondo Trofeo del Salento, Samuel Ring |
+| mar 12 gennaio, 18:30 | Befana ritardataria, Nitropark Pietrasanta |
+| mar 19 gennaio, 18:30 | 3° Trofeo GIMAR, Nitroplaza, e Trofeo Deltaplastik, Rapallo Offroad (statici/social/2027-01-21-weekend.jpg) |
+| mar 26 gennaio, 18:30 | Memorial Claudio Ferri e gara a Buggylandia (statici/social/2027-01-28-weekend.jpg) |
+| lun 1 febbraio, 18:30 | Le gare di febbraio |
+| gio 4 febbraio, 18:30 | Pista: La Loggia RC Track (weekend senza gare) |
+| mar 9 febbraio, 18:30 | Pista: AOL Club Policoro (weekend senza gare) |
+| mar 16 febbraio, 18:30 | Campionato Nazionale AMSCI, Gara 1 |
+| mar 23 febbraio, 18:30 | Bolognina Sprint Race, Off-Road Bolognina |
+| lun 1 marzo, 18:30 | Le gare di marzo |
+| gio 4 marzo, 18:30 | Gara alla Baruccana |
+
+Prossima pista, al primo weekend libero: Nitrocross.
 
 Piste già presentate o assegnate: La Loggia RC Track, Nitrocross, AOL Club Policoro
 
@@ -70,7 +78,7 @@ Prima di partire controlla data e orari con il gestore.
 
 #rcoffroad #buggy18 #garerc #rctrack
 
-## Giovedì 7 gennaio 2027, 18:30 · statici/social/2027-01-07-weekend.jpg
+## Martedì 5 gennaio 2027, 18:30 · statici/social/2027-01-07-weekend.jpg
 
 🏁 Domenica 10 gennaio si corre in Puglia: Secondo Trofeo del Salento, al Samuel Ring Salento.
 
@@ -86,7 +94,23 @@ Chi ci sarà? 👇
 
 #rcoffroad #buggy18 #salento #rctrack
 
-## Martedì 12 gennaio 2027, 18:30 · statici/social/2027-01-12-la-loggia.jpg
+## Martedì 12 gennaio 2027, 18:30 · statici/social/2027-01-14-weekend.jpg
+
+🏁 Domenica 17 gennaio si corre in Toscana: Befana ritardataria, al Nitropark Pietrasanta (LU).
+
+Il gruppo Facebook della pista:
+https://www.facebook.com/share/g/1L4DczsPCZ/
+
+Mappa e contatti: https://rc-track.com/piste/nitropark-pietrasanta
+Prima di partire controlla data e orari con il gestore.
+
+Chi ci sarà? 👇
+
+🔔 Non perderti la prossima gara: segui RC Track, le trovi qui ogni settimana.
+
+#rcoffroad #buggy18 #toscana #rctrack
+
+## Giovedì 4 febbraio 2027, 18:30 · statici/social/2027-01-12-la-loggia.jpg
 
 📍 La Loggia RC Track, Moncalieri (TO): guardate che pista!
 
@@ -105,22 +129,6 @@ https://www.facebook.com/LaloggiaRCtrack
 Prima di partire controlla data e orari con il gestore.
 Chi ci ha già girato? 👇
 
-🔔 Segui RC Track: ogni due settimane ti presentiamo una pista italiana.
+🔔 Segui RC Track: gare 1:8 e piste italiane, un post a settimana.
 
 #rcoffroad #buggy18 #piemonte #rctrack
-
-## Giovedì 14 gennaio 2027, 18:30 · statici/social/2027-01-14-weekend.jpg
-
-🏁 Domenica 17 gennaio si corre in Toscana: Befana ritardataria, al Nitropark Pietrasanta (LU).
-
-Il gruppo Facebook della pista:
-https://www.facebook.com/share/g/1L4DczsPCZ/
-
-Mappa e contatti: https://rc-track.com/piste/nitropark-pietrasanta
-Prima di partire controlla data e orari con il gestore.
-
-Chi ci sarà? 👇
-
-🔔 Non perderti la prossima gara: segui RC Track, le trovi qui ogni giovedì.
-
-#rcoffroad #buggy18 #toscana #rctrack
