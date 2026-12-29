@@ -50,6 +50,7 @@ Hai una pista o organizzi una gara 1:8? Scrivici a rctrack.italia@gmail.com, la 
 10 gennaio · Secondo Trofeo del Salento · Samuel Ring Salento
 17 gennaio · Befana ritardataria · Nitropark Pietrasanta
 23-24 gennaio · 3° Trofeo GIMAR · Nitroplaza
+24 gennaio · Trofeo Deltaplastik · Rapallo Offroad
 31 gennaio · 7° Memorial Claudio Ferri · La Rampa
 31 gennaio · Gara Off Road Buggy 1/8 · Buggylandia
 

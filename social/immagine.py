@@ -31,7 +31,7 @@ elif t=='gare':
   if n.endswith(')') and '(' in n and n.split('(')[-1][:1].isdigit(): gg=n.split('(')[-1].split(' ')[0];n=n[:n.rindex('(')].strip()
   if (g['d'],g['p'])==('2027-01-24','Nitroplaza'): gg='23-24'
   dove=g['p'] if g['r']=='Da definire' else g['p'].split(',')[0]+', '+g['r']
-  r+=f'<div style="display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center;border-top:2px solid #4a3c33;padding:17px 0"><div class=o style="font:700 {58 if "-" in gg else 80}px/.85 B;text-align:center">{gg}<div style="font:700 28px D;color:#fff;margin-top:8px">{M[int(g["d"][5:7])-1]}</div></div><div><p style="font-size:38px;line-height:1.15">{e(n)}</p><p style="font-size:29px;color:#d8cdc3;margin-top:5px">{e(dove)}</p></div></div>'
+  r+=f'<div style="display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center;border-top:2px solid #4a3c33;padding:{13 if len(L)>6 else 17}px 0"><div class=o style="font:700 {58 if "-" in gg else 66 if len(L)>6 else 80}px/.85 B;text-align:center">{gg}<div style="font:700 28px D;color:#fff;margin-top:8px">{M[int(g["d"][5:7])-1]}</div></div><div><p style="font-size:38px;line-height:1.15">{e(n)}</p><p style="font-size:29px;color:#d8cdc3;margin-top:5px">{e(dove)}</p></div></div>'
  b=f'<div style="padding:60px 70px"><p class=o>Buggy 1:8 off-road</p><h1 style="margin:10px 0 34px">{e(a[2])}</h1>{r}</div>';out=a[3]
 elif t=='risultati':
  r=''.join(f'<div style="display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:center;border-top:2px solid #4a3c33;padding:{34 if i else 44}px 0"><div class=o style="font:700 {170 if i==0 else 120}px/.8 B;text-align:center">{i+1}</div><p style="font-size:{66 if i==0 else 50}px;line-height:1.1">{e(x)}</p></div>' for i,x in enumerate(a[2].split('|')[:3]))
