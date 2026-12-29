@@ -10,7 +10,7 @@ Standard per ogni pista: foto `statici/foto/NOME.jpg` 860x474, logo `statici/log
 
 Indirizzo (campo `dove`): `Via, CAP Città (PR)`. Nella scheda esce su due righe: la via, poi CAP, città e provincia.
 
-Scheda uguale per tutte le piste, senza eccezioni: orari, referente, email, servizi, affiliazione. Se un dato manca il campo resta vuoto: niente frasi al suo posto e niente sezioni in più.
+Scheda uguale per tutte le piste, senza eccezioni: orari, referente, email, servizi, affiliazione. Se un dato manca il campo resta vuoto: niente frasi al suo posto e niente sezioni in più. Unica eccezione, decisa da Cristian: Off Park Pistoia ha il campo `note` (riservato agli elettrici).
 
 A ogni modifica dei dati il sito si rigenera e va online da solo.
 
