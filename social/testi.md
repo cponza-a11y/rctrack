@@ -4,6 +4,14 @@ Ogni post va presentato a Cristian il giorno prima e pubblicato solo dopo il suo
 
 Ogni post, nessuno escluso, invita a seguire la Pagina: una riga breve prima degli hashtag, che dica cosa si trova seguendola. Cambiare le parole da un post all'altro (regola di Cristian, 27 dicembre 2026).
 
+## Locandina master delle gare
+
+Scelta da Cristian il 29 dicembre 2026, vale per tutti i post del giovedì con le gare del weekend, da 1 a 4 gare:
+
+`python3 social/weekend.py AAAA-MM-GG AAAA-MM-GG-weekend`
+
+La prima data è un giorno della settimana della gara, la seconda è il giorno del post. Quattro foto a rotazione fissa 1-2-3-4, scelte da sole a partire dal 10 gennaio 2027. Nome, data e luogo arrivano dal calendario. Non cambiare la grafica.
+
 ## Calendario dei post
 
 - Giovedì: le gare della settimana. Primo martedì del mese: le gare del mese. Ogni 15 giorni, di martedì: una pista.
@@ -13,7 +21,8 @@ Ogni post, nessuno escluso, invita a seguire la Pagina: una riga breve prima deg
 |---|---|
 | lun 28 dicembre, 18:30 | Trova la tua pista (campagna, da fissare in alto) |
 | mar 29 dicembre, 18:30 | Le gare di gennaio |
-| gio 31 dicembre, 12:30 | Trofeo della Befana, Nitroff Park |
+| gio 31 dicembre | Nessun post (deciso da Cristian il 29 dicembre 2026) |
+| ven 1 gennaio, 11:00 | Auguri di buon anno (già programmato il 29 dicembre 2026) |
 | gio 7 gennaio, 18:30 | Secondo Trofeo del Salento, Samuel Ring |
 | mar 12 gennaio, 18:30 | Pista: La Loggia RC Track |
 | gio 14 gennaio, 18:30 | Befana ritardataria, Nitropark Pietrasanta |
@@ -61,23 +70,7 @@ Prima di partire controlla data e orari con il gestore.
 
 #rcoffroad #buggy18 #garerc #rctrack
 
-## Giovedì 31 dicembre 2026, 12:30 · statici/social/2026-12-31-nitroff-park.jpg
-
-🏁 Si parte! Domenica 3 gennaio c'è il Trofeo della Befana al Nitroff Park di Altofonte, in Sicilia: la prima gara 1:8 del nostro calendario 2027.
-
-La pagina della pista:
-https://www.facebook.com/nitroffparkaltofonte
-
-Tutte le gare del 2027: https://rc-track.com/gare
-Prima di partire controlla data e orari con il gestore.
-
-Chi ci sarà? 👇 Buon anno a tutti!
-
-🔔 Segui RC Track: ogni giovedì trovi qui le gare 1:8 della settimana.
-
-#rcoffroad #buggy18 #sicilia #rctrack
-
-## Giovedì 7 gennaio 2027, 18:30 · statici/social/2027-01-07-samuel-ring.jpg
+## Giovedì 7 gennaio 2027, 18:30 · statici/social/2027-01-07-weekend.jpg
 
 🏁 Domenica 10 gennaio si corre in Puglia: Secondo Trofeo del Salento, al Samuel Ring Salento.
 
@@ -116,7 +109,7 @@ Chi ci ha già girato? 👇
 
 #rcoffroad #buggy18 #piemonte #rctrack
 
-## Giovedì 14 gennaio 2027, 18:30 · statici/social/2027-01-14-nitropark-pietrasanta.jpg
+## Giovedì 14 gennaio 2027, 18:30 · statici/social/2027-01-14-weekend.jpg
 
 🏁 Domenica 17 gennaio si corre in Toscana: Befana ritardataria, al Nitropark Pietrasanta (LU).
 
