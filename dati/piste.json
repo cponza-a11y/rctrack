@@ -472,5 +472,19 @@
   "email": "fantozziedoardo@gmail.com",
   "note": "Impianto sportivo con pista buggy 1/8, pista scaler 1/10, pista rally 1/10 e pista movimento terra. A meno di 2 km dall’uscita autostradale Versilia.",
   "gare": "Nitropark Pietrasanta"
+ },
+ {
+  "foto": "offpark",
+  "nome": "Off Park Pistoia",
+  "regione": "Toscana",
+  "dove": "Via San Piero in Vincio 16, 51100 Pistoia (PT)",
+  "chi": "Giacomo 328 0009163",
+  "orari": "Da lunedì a domenica dalle 9.00 alle 18.00",
+  "servizi": "Box|Energia elettrica|Aria compressa|Acqua|Parcheggio",
+  "mappa": "https://maps.app.goo.gl/aqVrKpvicsFwLabaA",
+  "email": "info@3emodels.it",
+  "sito": "https://www.3emodels.it/offpark-pistoia/",
+  "note": "Circuito off-road riservato agli automodelli elettrici.",
+  "gare": "Off Park Pistoia"
  }
 ]
