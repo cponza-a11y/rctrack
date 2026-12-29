@@ -18,6 +18,7 @@ Programma deciso da Cristian il 29 dicembre 2026 (sostituisce quello precedente)
 
 - Primo lunedì del mese, 18:30: le gare del mese.
 - Ogni martedì, 18:30: un solo post, le gare del weekend. Se nel weekend non ci sono gare, nessun post.
+- Settimana senza nessun post: cosa pubblicare lo decide Cristian il venerdì della settimana prima. La scelta si scrive nella tabella qui sotto; senza risposta non esce niente.
 - Se il lunedì è uscito il post del mese, il post del martedì si sposta al giovedì di quella settimana, 18:30.
 - Presentazione delle piste: sospesa per ora (Cristian, 29 dicembre 2026). Non proporla finché non lo chiede lui.
 
@@ -32,6 +33,7 @@ Programma deciso da Cristian il 29 dicembre 2026 (sostituisce quello precedente)
 | mar 19 gennaio, 18:30 | 3° Trofeo GIMAR, Nitroplaza, e Trofeo Deltaplastik, Rapallo Offroad (statici/social/2027-01-21-weekend.jpg) |
 | mar 26 gennaio, 18:30 | Memorial Claudio Ferri e gara a Buggylandia (statici/social/2027-01-28-weekend.jpg) |
 | lun 1 febbraio, 18:30 | Le gare di febbraio |
+| mar 9 febbraio, 18:30 | Settimana senza gare: da decidere con Cristian venerdì 5 febbraio |
 | mar 16 febbraio, 18:30 | Campionato Nazionale AMSCI, Gara 1 |
 | mar 23 febbraio, 18:30 | Bolognina Sprint Race, Off-Road Bolognina |
 | lun 1 marzo, 18:30 | Le gare di marzo |
