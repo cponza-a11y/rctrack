@@ -29,7 +29,10 @@ const manda=async(o,R)=>{const B=f.querySelector('.inv');B.disabled=true;B.textC
 
 if(f.dataset.m==='pista'){
  const C=[['nome','Nome pista'],['via','Via e numero'],['cap','CAP'],['citta','Città'],['prov','Provincia'],['regione','Regione'],['mappa','Link Google Maps'],['chi','Referente e telefono'],['email','Email'],['orari','Giorni e orari'],['affiliazione','Affiliazione'],['fb','Facebook'],['sito','Sito web']];
- const ser=()=>[...f.querySelectorAll('[name=ser]:checked')].map(x=>x.value).join(', '),leggi=()=>({...Object.fromEntries(C.map(([k])=>[k,v(k)])),ser:ser()});
+ // Più referenti: righe aggiunte al bisogno, unite con "|" come nel campo chi di piste.json
+ $('altroref').onclick=()=>{const r=document.createElement('div');r.className='ref';r.innerHTML='<button type="button" class="via">Togli</button><label>Altro referente e telefono<input name="chi" type="text"></label>';r.querySelector('.via').onclick=()=>{r.remove();f.dispatchEvent(new Event('input'));$('altroref').focus()};$('altroref').before(r);r.querySelector('input').focus()};
+ const refs=()=>[...f.querySelectorAll('[name=chi]')].map(x=>x.value.trim()).filter(Boolean).join(' | ');
+ const ser=()=>[...f.querySelectorAll('[name=ser]:checked')].map(x=>x.value).join(', '),leggi=()=>({...Object.fromEntries(C.map(([k])=>[k,v(k)])),chi:refs(),ser:ser()});
  f.onsubmit=e=>{e.preventDefault();const d=leggi(),n=d.nome;
   manda(`Nuova pista: ${n}`,[`NUOVA PISTA: ${n}`,'',...[...C,['ser','Servizi']].map(([k,t])=>`${t}: ${d[k]||'-'}`),...note()])}
 }else{
