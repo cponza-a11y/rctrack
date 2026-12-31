@@ -51,7 +51,7 @@ const INVIO=(()=>{try{return process.env.MODULO||fs.readFileSync('dati/modulo.tx
 const zona=(n,t,a)=>`<div class="zona" data-z="${n}"><b>${t}</b><label><img alt="" hidden><span class="zt">Tocca per caricare ${a}</span><input type="file" accept="image/*" aria-label="Carica ${a}"></label><p class="ze" role="alert"></p><button type="button" class="via" hidden>Togli</button></div>`;
 // Moduli per i gestori (logica in src/moduli.js). Pagine nascoste: nessun link sul sito, noindex, fuori dalla sitemap; il link si manda ai gestori.
 const REGIONI='Abruzzo|Basilicata|Calabria|Campania|Emilia-Romagna|Friuli-Venezia Giulia|Lazio|Liguria|Lombardia|Marche|Molise|Piemonte|Puglia|Sardegna|Sicilia|Toscana|Trentino-Alto Adige|Umbria|Valle d’Aosta|Veneto'.split('|').map(x=>`<option>${x}</option>`).join('');
-const SERV=[...new Set(['Box','Area gazebi','Energia elettrica','Aria compressa','Acqua','Area ristoro','Servizi igienici','Parcheggio','My Laps','Alloggi',...P.flatMap(p=>(p.servizi||'').split('|'))])].filter(Boolean);
+const SERV=[...new Set(['Box','Area gazebi','Energia elettrica','Aria compressa','Acqua','Area ristoro','Servizi igienici','Parcheggio','My Laps',...P.flatMap(p=>(p.servizi||'').split('|'))])].filter(x=>x&&x!=='Alloggi'); // Alloggi: tolto dal modulo, resta nelle schede che ce l'hanno
 const perNome=[...P].sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
 const cp=(n,t,{k='',a='type="text"',o=false,s=''}={})=>`<label class="${k}">${t}${o?'':` <small>(${s||'facoltativo'})</small>`}<input name="${n}" ${a}${o?' required':''}></label>`;
 // Invito ai gestori: mi piace alla Pagina e link a RCTRACK. Facoltativo, mai condizione per essere inseriti.
