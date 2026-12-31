@@ -104,3 +104,5 @@ footer .ct{margin-top:22px}footer .bt{margin-bottom:14px}footer .bt .b{display:i
 .mod .inv2{background:#fff;border-radius:14px;padding:20px 18px}.inv2 legend{float:left;margin:0 0 12px}.inv2 .aiu{clear:both;margin:0 0 18px!important}.inv2 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px 22px}.inv2 li{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.inv2 li span{flex:1}.inv2 output{font-weight:700;color:var(--ru)}
 dl dd:empty::before{content:"\00a0"}
 #refs .ref{margin-top:14px}#refs .ref .via{min-height:30px}#altroref{margin-top:12px}
+/* Richiesta del modulo via email */
+.rich label:not(.trap){display:block;font-weight:700}.rich label:not(.trap) input{display:block;width:100%;min-height:50px;margin-top:4px;padding:0 12px;font:16px "DM Sans",sans-serif;color:var(--k);background:#fff;border:1px solid var(--k);border-radius:10px}.rich .bt{margin-top:14px}.rich button:disabled{opacity:.6}.ge .esito{margin:14px 0;font-weight:700;outline:0}.ge .esito:empty{display:none}.ge .pic{font-size:16px;margin:14px 0 0}
