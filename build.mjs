@@ -6,7 +6,7 @@ const CONTATORE=/^[a-f0-9]{32}$/.test(CODICE)&&process.argv[3]!=='anteprima'?`<s
 const {esc,slug,prep,giorno,tel,foto,lg,nl,url,reg,ext,card,gare,punti,inR,fm}=globalThis.T;const T=globalThis.T;
 const OUT=process.argv[2]||'dist',ANTE=process.argv[3]==='anteprima',SITO='https://rc-track.com/';
 const rd=f=>JSON.parse(fs.readFileSync('dati/'+f,'utf8')),raw=rd('gare.json');
-const oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}),{P,G}=prep(rd('piste.json'),raw.gare),F=G.filter(g=>g.d>=oggi);
+const oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}),{P,G}=prep(rd('piste.json'),raw.gare,raw.senzaData),F=G.filter(g=>g.d>=oggi);
 const REG=[...new Set(P.map(p=>p.regione))].sort((a,b)=>a.localeCompare(b,'it'));
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT+'/piste',{recursive:true});fs.cpSync('statici',OUT,{recursive:true});
 for(const f of['piste.json','gare.json']){const d=rd(f);if(f==='gare.json')d.gare.forEach(g=>delete g.f);fs.writeFileSync(`${OUT}/${f}`,JSON.stringify(d))}
@@ -18,7 +18,7 @@ const luogo=p=>({'@type':'SportsActivityLocation','@id':abs(p)+'#pista',name:p.n
 const lungo=d=>new Date(d+'T12:00:00Z').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const art=(a,b,n)=>[8,11].includes(+n)?a+"'":b+' ';
 const descr=(g,p)=>{const n=+g.d.slice(8),f=lungo(g.d).replace(/^1 /,'1° '),q=g.da?`${art('dall','dal',g.da)}${+g.da===1?'1°':+g.da} ${art("all",'al',n)}${f}`:`in programma ${art('l','il',n)}${f}`;return `${g.n?g.n+': gara':'Gara'} di automodelli RC off-road in scala 1:8 ${q} presso ${p.nome}, ${p.citta}, ${p.regione}.`};
-const evento=g=>{const p=P.find(x=>x.gare===g.p);return p?{'@type':'SportsEvent',name:`${g.n||'Gara buggy 1:8'} - ${p.nome}`,description:descr(g,p),sport:'Automodellismo RC off-road 1:8',startDate:g.da?g.d.slice(0,8)+String(g.da).padStart(2,'0'):g.d,endDate:g.d,eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:p.nome,address:ind(p)},...(g.u?{url:abs(p)}:{}),organizer:{'@type':'Organization',name:p.nome,url:p.fb},image:SITO+'foto/'+(p.foto||'og')+'.jpg'}:null};
+const evento=g=>{const p=P.find(x=>x.gare===g.p);return p&&g.d!==T.ND?{'@type':'SportsEvent',name:`${g.n||'Gara buggy 1:8'} - ${p.nome}`,description:descr(g,p),sport:'Automodellismo RC off-road 1:8',startDate:g.da?g.d.slice(0,8)+String(g.da).padStart(2,'0'):g.d,endDate:g.d,eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:p.nome,address:ind(p)},...(g.u?{url:abs(p)}:{}),organizer:{'@type':'Organization',name:p.nome,url:p.fb},image:SITO+'foto/'+(p.foto||'og')+'.jpg'}:null};
 const briciole=a=>({'@type':'BreadcrumbList',itemListElement:a.map(([n,u],i)=>({'@type':'ListItem',position:i+1,name:n,item:SITO+u}))});
 function pagina(f,{t,d,h1='',b,ld=[],img='og',sotto=false,indice=true,js='',conta=true}){
  const c={r:ANTE?'':sotto?'../':'',x:X},can=SITO+(f==='index'?'':f);if(indice)map.push(can);

@@ -24,7 +24,6 @@
 {"d": "2027-04-25", "n": "Trofeo Primavera", "p": "RC Car Alps", "r": "Trentino-Alto Adige", "u": "https://www.facebook.com/profile.php?id=100064169708743"},
 {"d": "2027-05-01", "n": "Notte da Leoni, Memorial Gianluca Nicolosi", "p": "ASD Ospyteam", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1773232924803442"},
 {"d": "2027-05-09", "n": "Campionato Nazionale AMSCI 1/8 Buggy Nitro, Gara 2", "p": "Pista da definire", "r": "Da definire"},
-{"d": "2027-05-09", "n": "4 Ore (data da confermare)", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"},
 {"d": "2027-05-09", "n": "Campionato Supercross E-Buggy 2027, Gara 3", "p": "MartenzClub", "r": "Lazio", "u": "https://www.facebook.com/Martenzclub"},
 {"d": "2027-05-16", "n": "25° Kyosho Meeting (15-16 maggio)", "p": "Nitro Buggy", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1774841487978655"},
 {"d": "2027-05-16", "n": "Gara 1", "p": "Agrimodel Pinerolo", "r": "Piemonte", "u": "https://www.facebook.com/share/15yh8Wn9oV"},
@@ -55,4 +54,6 @@
 {"d": "2027-11-07", "n": "La Loggia Race (6-7 novembre)", "p": "La Loggia RC Track", "r": "Piemonte", "u": "https://www.facebook.com/LaloggiaRCtrack"},
 {"d": "2027-11-14", "n": "", "p": "Baruccana", "r": "Lombardia", "u": "https://www.facebook.com/photo.php?fbid=1198875716038508"},
 {"d": "2027-11-14", "n": "Memorial GG", "p": "Nitropark Pietrasanta", "r": "Toscana", "u": "https://www.facebook.com/share/g/1L4DczsPCZ/"}
+],"senzaData":[
+{"n": "4 Ore", "p": "Off-Road Bolognina", "r": "Emilia-Romagna", "u": "https://www.facebook.com/photo.php?fbid=1485570256886699"}
 ]}

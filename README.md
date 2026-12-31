@@ -3,6 +3,7 @@
 Sito rc-track.com: piste RC off-road in Italia e calendario delle gare 1:8.
 
 - `dati/piste.json` e `dati/gare.json`: i dati del sito
+- Gare senza una data: in `gare.json` vanno nell'elenco `senzaData` (senza il campo `d`). Escono in fondo al calendario come "Data da definire"
 - `statici/`: foto, loghi, caratteri e stile
 - `build.mjs` e `src/`: generano le pagine con `node build.mjs dist`
 

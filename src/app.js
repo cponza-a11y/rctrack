@@ -29,7 +29,7 @@ function avvia(){
  document.querySelectorAll('.cards[data-c]').forEach(e=>e.innerHTML=P.filter(p=>p.regione===e.dataset.c).map(p=>T.card(p,G,oggi,c)).join(''));
  piste();gare()}
 const j=f=>fetch(c.r+f).then(x=>{if(!x.ok)throw 0;return x.json()});
-if($('l')||$('preg')||document.querySelector('.lg2')||document.documentElement.dataset.ante)Promise.all([j('piste.json'),j('gare.json')]).then(([p,g])=>{({P,G}=T.prep(p,g.gare));const a=$('agg');if(a)a.textContent='Aggiornato al '+T.fm(g.aggiornato,{day:'numeric',month:'long',year:'numeric'})+'.';avvia()}).catch(()=>{});
+if($('l')||$('preg')||document.querySelector('.lg2')||document.documentElement.dataset.ante)Promise.all([j('piste.json'),j('gare.json')]).then(([p,g])=>{({P,G}=T.prep(p,g.gare,g.senzaData));const a=$('agg');if(a)a.textContent='Aggiornato al '+T.fm(g.aggiornato,{day:'numeric',month:'long',year:'numeric'})+'.';avvia()}).catch(()=>{});
 // Anteprima: apre le pagine interne senza lasciare la pagina
 if(document.documentElement.dataset.ante){const vai=(u,h)=>fetch(u).then(x=>x.ok?x.text():'').catch(()=>'').then(t=>{const d=new DOMParser().parseFromString(t,'text/html').getElementById('pag'),p=P.find(p=>u.includes('piste/'+p.s+'.'));if(d)$('pag').innerHTML=d.innerHTML;else if(p){$('inizio')?.remove();document.querySelector('main').outerHTML=T.scheda(p,P,G,oggi,c)}else return;pall=all=false;avvia();document.documentElement.style.scrollBehavior='auto';const e=h&&$(h);e?e.scrollIntoView():scrollTo(0,0);document.documentElement.style.scrollBehavior=''});
  document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a||e.ctrlKey||e.metaKey)return;const[u,h]=a.getAttribute('href').split('#');if(h&&$(h))return;e.preventDefault();vai(u||'index.html',h)})}
