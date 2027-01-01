@@ -501,5 +501,18 @@
   "email": "teamrc.offroad@virgilio.it",
   "sito": "https://rcoffroadverona.com",
   "gare": "Team RC Off-Road Verona"
+ },
+ {
+  "foto": "chiodo",
+  "nome": "Pista del Chiodo",
+  "regione": "Veneto",
+  "dove": "Via Chioda 176, 37136 Verona (VR)",
+  "chi": "Riccardo 328 9683227",
+  "orari": "Accesso sempre possibile previo contatto",
+  "servizi": "Box|Area gazebi|Energia elettrica|Aria compressa|Acqua|Parcheggio|My Laps",
+  "mappa": "https://www.google.com/maps/search/?api=1&query=Via+Chioda+176+37136+Verona",
+  "fb": "https://www.facebook.com/groups/243636597714333",
+  "email": "riccardo.t@live.it",
+  "gare": "Pista del Chiodo"
  }
 ]
