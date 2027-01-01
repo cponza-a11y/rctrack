@@ -33,7 +33,7 @@ Programma deciso da Cristian il 29 dicembre 2026 (sostituisce quello precedente)
 | mar 19 gennaio, 18:30 | 3° Trofeo GIMAR, Nitroplaza, e Trofeo Deltaplastik, Rapallo Offroad (statici/social/2027-01-21-weekend.jpg) |
 | mar 26 gennaio, 18:30 | Memorial Claudio Ferri e gara a Buggylandia (statici/social/2027-01-28-weekend.jpg) |
 | lun 1 febbraio, 18:30 | Le gare di febbraio |
-| mar 9 febbraio, 18:30 | Settimana senza gare: da decidere con Cristian venerdì 5 febbraio |
+| mar 9 febbraio, 18:30 | Start Race, RC Piceni (domenica 14 febbraio) |
 | mar 16 febbraio, 18:30 | Campionato Nazionale AMSCI, Gara 1 |
 | mar 23 febbraio, 18:30 | Bolognina Sprint Race, Off-Road Bolognina |
 | lun 1 marzo, 18:30 | Le gare di marzo |
